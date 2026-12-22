@@ -1,0 +1,17 @@
+/* The strongest contrast there is, so it can be found on any mockup, and no colour: orange is for the selected one. */
+.mark {
+  display: inline-flex; align-items: center; justify-content: center; gap: 1px; flex: none; min-width: 22px; height: 22px; padding: 0 5px;
+  border-radius: 11px; background: var(--ink); color: var(--raised); font: 650 var(--text-xs) / 1 var(--font); font-variant-numeric: tabular-nums;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.on { background: var(--accent); color: var(--accent-ink); }
+
+/* The corner at the bottom left is the tip. */
+.pin { border-radius: 11px 11px 11px 2px; box-shadow: 0 0 0 1.5px var(--raised), var(--shadow-2); cursor: pointer; }
+.pin:hover, .pin.on { box-shadow: 0 0 0 1.5px var(--raised), 0 0 0 3.5px var(--accent), var(--shadow-2); }
+.pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* Hollow and dashed: the thing itself isn't there. */
+.lost { background: var(--raised); color: var(--ink); outline: 1.5px dashed var(--ink); outline-offset: -1.5px; }
+.lost.on { color: var(--accent); outline-color: var(--accent); }
+
+.count { display: inline-flex; align-items: center; gap: 3px; flex: none; color: var(--muted); font-size: var(--text-xs); font-weight: 600; font-variant-numeric: tabular-nums; }

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "desktop-1920",
+  "name": "Desktop 1920 x 1080",
+  "kind": "desktop",
+  "platform": "generic",
+  "browser": "chrome-desktop",
+  "dpr": 2,
+  "screenRadius": 0,
+  "bezel": {
+    "width": 12,
+    "color": "#111111",
+    "radius": 4
+  },
+  "orientations": {
+    "landscape": {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "safeArea": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "none",
+        "height": 0
+      },
+      "homeIndicator": false,
+      "cutout": {
+        "type": "none"
+      }
+    }
+  },
+  "sources": [],
+  "notes": "Generic display, not a real product."
+}

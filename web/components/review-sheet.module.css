@@ -1,0 +1,30 @@
+.sheet { position: relative; width: var(--sheet); min-height: 0; background: var(--surface); }
+.sheet[data-open="false"] { width: 0; visibility: hidden; }
+/* While it slides, it lies over a page that has the layout without it (ui/slide.ts). */
+@media (min-width: 861px) {
+  .sheet[data-sliding] { z-index: 1; width: 0; visibility: visible; }
+  .sheet[data-sliding] .inner { position: absolute; left: 0; top: 0; }
+}
+.inner { display: flex; flex-direction: column; width: var(--sheet); height: 100%; overflow: hidden; background: var(--surface); border-left: 1px solid var(--line); transition: opacity var(--t-base) var(--ease); }
+.sheet[data-open="false"] .inner { opacity: 0; }
+
+.header { display: flex; align-items: center; justify-content: space-between; flex: none; height: 48px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+.header h2 { margin: 0; font-size: var(--text-md); letter-spacing: 0; }
+.header span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.body { flex: 1; min-height: 0; overflow: auto; padding: 18px 20px 28px; }
+.section + .section { margin-top: 28px; }
+.section h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; font-size: var(--text-md); letter-spacing: 0; }
+.section h3 span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.section h3 small { flex: none; color: var(--muted); font-size: var(--text-sm); font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.fields { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.questions { display: flex; flex-direction: column; gap: 22px; }
+.draft { display: flex; gap: 9px; margin: 0 0 22px; padding: 10px 12px; border-radius: var(--r-md); background: var(--fill); color: var(--muted); }
+.draft svg { margin-top: 3px; }
+.quiet { margin: 0; color: var(--muted); }
+
+@media (max-width: 860px) {
+  .sheet, .inner { width: auto; height: auto; overflow: visible; }
+  .sheet[data-open="false"] { display: none; }
+  .inner { border-left: 0; border-top: 1px solid var(--line); }
+}

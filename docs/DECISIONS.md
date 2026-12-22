@@ -1,0 +1,90 @@
+# Decisions
+
+From the interview with the owner on 2026-12-12. Background: during an earlier app redesign (December 2026)
+every round had its own hand-written `index.html` gallery, and a later one-off viewer gathered them
+all. The owner liked both. This tool replaces them with one viewer that agents feed.
+
+On 2026-12-22 the owner changed the direction: from a viewer each agent starts for one folder to one app that is the
+home of all design work on the computer. Decisions 21 on record that; they replace 3, 7 and parts of 4 and 20.
+
+| # | Decision | Why |
+|---|---|---|
+| 1 | The viewer is a separate app in its own repo, not part of the skill. | It's a real tool that should grow on its own; the skill just drives it. |
+| 2 | Agent-first: agents write files and use a CLI; the server watches and reloads. | Any agent harness can run shell commands, and the files are plain to inspect. |
+| 3 | Mockups live in each project, under `design/mockups/`, and are committed with it. | Designs stay next to the code they describe, as `DOCUMENTATION/dashboard-redesign/` did. |
+| 4 | TypeScript: a Node server and CLI, plus a React + Vite viewer built at publish time. Published as `@dauwt/mockups` (`mockups` on npm is taken). | One-command install for agents; a good developer experience for the owner. |
+| 5 | Hierarchy: phase → page → round → variation → state. | Mirrors the process: design language first, then each page in rounds. |
+| 6 | States are URL params; the viewer adds `theme`, `device` and `orientation`. An optional runtime script handles theme and safe areas. | Earlier mockups already worked this way (`?theme=dark&view=topic`); keeps mockups plain HTML. |
+| 7 | One server per project on a free port, with a lock file so agents share it. | Several agents can work in one project without starting duplicate servers. |
+| 8 | Devices: a built-in catalogue plus project devices. Agents look up real specs, cite sources and add missing devices. | Intake asks which devices matter; the catalogue grows with use. |
+| 9 | Realistic, parametric chrome (bezel, cutout, status bar, home indicator, safe areas). | Realistic frames, but adding a device needs only numbers, no artwork. |
+| 10 | Feedback in the viewer: verdict per variation, answers to numbered questions, free notes. By default the agent blocks on `mockups wait` (as a background command); chat answers still work. | The owner wants to answer next to the mockups; the agent picks the answers up without being told. |
+| 11 | `mockups shoot` renders screenshots with Playwright. | Agents must check their work before presenting it; an earlier agent hand-built this and hit a 500 px minimum-width bug. |
+| 12 | A version is frozen at each `present`: the round folder, `shared/`, and the resolved manifest and devices. Feedback names the version it answers. | Keeps K v1 next to K v2 without agents copying files, and what the user reviewed can't change afterwards. |
+| 13 | Extra viewer pages: the design spec, the decision log, and comparing across rounds. | The spec and log replace the hand-kept SPEC.md and README log; comparing showed up in practice (K v1 vs v2). |
+| 14 | `shared/` for tokens, icons and data, served as-is, with no build step. | An earlier project needed `base.css` + `build.py`; a plain shared folder does the same with less to learn. |
+| 15 | LAN access with QR codes, off by default (`--lan`). | The owner tests on a real iPad, but nothing should be exposed unless asked. |
+| 16 | Page status: exploring → converging → approved → implemented. Only approved pages get built. | Makes the "we both agree" gate explicit. |
+| 17 | The viewer's own look is decided by running the design process on itself. | It tests the process, and the viewer's look shouldn't be guessed. |
+| 18 | Build order: contract, then server and CLI with a plain viewer, then design rounds for the viewer, then its final UI, then the skill. | The skill refers to real commands; the plain viewer is needed to run the viewer's own design rounds. |
+| 19 | Mockups are served from a separate origin and sandboxed; writes need a per-server token. | From the GPT-6.1 Sol review: a mockup on the viewer's origin could read the viewer or submit feedback, and `--lan` would let anyone on the network write. |
+| 20 | One project write lock plus atomic replacement for every tool write; content-hash checks for hand-editable files. | From the same review: concurrent agents would otherwise lose registrations or both create version 2. |
+| 21 | One app per computer at a fixed address, holding every project (replaces 7). | The user opens one address any day and sees what is being worked on and what was done before. |
+| 22 | Mockups live in a central library, not in the worktree (replaces 3). Repo copies are made on request with `export`. | Worktrees get deleted and took the mockups with them; one project had 8 copies of one set. Live files in each worktree would mean competing versions, with feedback landing on the wrong one. |
+| 23 | Project → mockup set → page → round → variation → state. A project is a codebase, recognized by its git remote. | Every worktree leads to the same project, and one codebase can have several design efforts with their own spec and devices. |
+| 24 | Approving never writes to a repo. | A worktree shouldn't change without being asked. |
+| 25 | The app starts at login (Linux, systemd) and on demand from any command. | The address should always work. |
+| 26 | Next.js for the UI, run inside the app's own process (replaces the Vite viewer of 4). | Pages are rendered with their data already in place, and read it from memory instead of over HTTP. |
+| 27 | One typed table of operations used by both CLI and UI; the app makes every change (extends 20). | One place for validation, permissions and events, and nothing the UI can do that an agent can't be given. |
+| 28 | Files stay the source of truth, with an in-memory index instead of the SQLite one first planned. | The single process already sees every change, a full read takes milliseconds, and there is no second copy to migrate or repair. |
+| 29 | Each set has its own origin, `<project>--<set>.localhost`. | With one content port for everything, mockups of different sets would have shared `localStorage`. |
+| 30 | Deleting goes to a trash; deleting for good is only possible in the app, not from the CLI. | The library is the only copy, and agents drive the CLI. |
+| 31 | The look gets a second edition: neutral surfaces, Inter only, no gradients or glass, dark by default (revises the look approved on 2026-12-12; replaces its palette, type and stage). | In daily use the owner found it heavy, hard to read and generic, and the light theme strange. |
+| 32 | Component styles are CSS Modules; only tokens and element defaults are global. | One 300-line stylesheet had no owners, so shared pieces were rebuilt in place. No new dependency: Next.js includes them. |
+| 33 | One canvas component shows mockups everywhere; a mockup takes input only after a click. | The user has to be able to drag and zoom from anywhere, and a live mockup under the pointer would swallow it. |
+| 34 | The logo is an "m" cut out of a landscape device frame, its last stem in the accent; a square version with a larger letter is the icon. | Chosen by the owner on 2026-12-22 from eight generated concepts, over an "m" built from a tablet and a phone. |
+| 35 | Page changes and the theme switch are browser view transitions, only for navigations made with `NavLink` or `useNavigate()`; any input ends them. | The owner found navigation abrupt. The browser animates pictures of the pages, so nothing is delayed, no dependency is needed and live updates stay silent. |
+| 36 | The app adds a small script to the mockups it frames, for Escape and zooming; nothing is added when a file is opened directly. | Imported sets don't load the runtime, so there was no way out of a mockup with the keyboard. Approved by the owner on 2026-12-22. |
+| 37 | Devices have two display modes, `browser` and `app`, and `browser` is the default. | Most mockups are web pages, and shown on the whole screen they had 100 to 200 px more than a real tab leaves, so what was approved didn't fit the device. |
+| 38 | Browser bars are data: seven shared profiles in `src/core/display.ts` applied to each device's own numbers. Snapshots store the result. | The same bars would be repeated in thirty files. Stored numbers keep a presented version as it was when a profile changes. |
+| 39 | Older versions get their browser bars when they are read, and are shown in a browser too. | They were designed for the same devices, and a frozen file must never be rewritten. **App** shows them as they were reviewed. |
+| 40 | iPhone Safari is drawn as it is before scrolling, with the page ending above its floating bar. | That is the height pages are given (`innerHeight`), it can be checked against a simulator, and it is the tightest case a design has to survive. |
+| 41 | Choosing devices in the viewer only changes the link; saving them for the set is a separate action. | Looking at a frozen version on another phone must not change anyone's work. |
+| 42 | The brief and long questions take 120 px at most in the review sheet, with "Show all". | The owner had read the text in their agent app already and it pushed the questions away. They first asked for questions only, then for a fixed height. |
+| 43 | The user can add images to every text field, and agents get their absolute paths next to each answer. | Asked for by the owner on 2026-12-22. Agents read files from disk, so a path is all they need. |
+| 44 | Added images wait in `uploads/` and move to `images/` when they are sent; only `uploads/` is ever cleaned up. | Cleaning up then never has to work out which files are still referred to, so it can't delete a sent one. |
+| 45 | Images have their own upload route, and are served by the app's origin as sandboxed pictures. | They don't fit JSON operations. On the mockups' origin, untrusted pages could have read them. |
+| 46 | After sending, the button is replaced by a "Sent to the agent" state, and comes back as "Send changes" only after a change. | "Send again" right after sending read as if it had failed. |
+| 47 | Feedback sent from two places is combined, and tabs share one draft. | Replacing a draft with the newer feedback lost what was typed in the other tab. |
+| 48 | The sidebar status is an inbox over every set, and only says what the app knows: an agent waits while connected, works for two minutes after its last sign, and an answer is read once an agent was given it (`readAt` in `feedback.json`). | The old row covered one set, called an agent working for ten minutes after any command, and never told the owner whether an answer had arrived. |
+| 49 | Comments are pinned to elements, and the viewer finds them by asking the frame script; clicks stay in the viewer. | Asked for by the owner on 2026-12-22. Mockups are another origin, and a page that got the clicks could place comments itself. |
+| 50 | A comment keeps its element's selector, text, box and heading, and a pin shows on another device only when the element is found there. | Agents need something to act on without opening the app, and a pin on the wrong element is worse than none. |
+| 51 | Numbers never change or come back within a version, except for an unsent comment whose number was sent from another browser meanwhile. | People and agents say "#2". Of two comments with one number, only the sent one can have been read. |
+| 52 | The line in the HTML is given only when exactly one start tag can be the element. | Most mockups build their page with scripts, and a wrong line costs an agent more than none. |
+| 53 | Pins are neutral and orange only when selected; scrolled away is an arrow, not on screen a dashed outline. | They must show on any mockup, and colour alone must never carry meaning. |
+| 54 | The review screen takes the keyboard back from mockups the user didn't click into. | In Firefox a mockup, even a small preview, can focus itself and swallow what the user types. |
+| 55 | `shoot --sheet` puts several renders in one captioned image; one file per render stays the default. | Asked for by the owner on 2026-12-22: agents rendered many devices and joined them with Python. Captions are in the image because it gets separated from the command's text. |
+| 56 | A sheet is at most 2000 px a side and 2,500 patches of 32 px, and splits before body text gets smaller than 7.5 px. | The tightest documented limit among current models, so none scales it down again. A picture that can't be read costs as much as one that can. |
+| 57 | Renders are drawn at their final size by the browser, from the device's own layout, with one scale for the whole sheet. | Resampling blurs small text, and a smaller pixel ratio moves lines. One scale lets sizes be compared. |
+| 58 | `diff` and `check` share one comparison, of what a page shows and not of its markup or pixels. | A build has other elements than its mockup, and "these pixels differ" doesn't tell an agent what to fix. Pixels only find what no element explains. |
+| 59 | `check` always lists what it couldn't compare, and keeps likely data apart from design. | Silence would read as a match, and a build shows other names and numbers than a mockup. |
+| 60 | Chromium draws text without hinting. | Letters snapped to whole pixels were unevenly spaced in small renders, and phones and tablets don't do it. |
+| 61 | `a11y` is advice: exit code 0, no score, and in no other command. Each check can be turned off, for a run or for a set. | The owner's condition on 2026-12-22: many of these things "may be, for some users, unnecessary", and they don't want them forced. |
+| 62 | Colour blindness is only checked with `--colour`, and nothing hints at the option otherwise. | The owner's own example of what not to force. Only the help and the contract name it. |
+| 63 | Contrast is read from pixels: the page without its text, and with each text painted as a block of its own colour. | Working it out from styles goes wrong with opacity, layers, gradients and images. Where the answer changes along a background, it says it can't tell. |
+| 64 | At 200%, phones and tablets enlarge only the text and computers zoom. | That is what the browsers there do. Enlarging only the text on a computer reports what nobody would see. |
+| 65 | `a11y` leaves out what is likely deliberate, such as shortened text and cards that run off a panel, and prefers silence to a doubtful finding. | An agent acts on each line, so a false alarm costs a design. |
+| 66 | `feedback --sheet` finds elements with the viewer's frame script, and draws nothing for one that isn't there. | Two ways of finding could point at two things. An outline in the wrong place is worse than none (50). |
+| 67 | A round keeps showing the version the user opened, and says when a newer one is there. | It used to switch by itself. In the middle of typing, the rest of the words became shortcuts and set a verdict the user never gave. |
+| 68 | Cards and the rail show pictures of mockups, made in the background; the live mockup is the fallback. | Asked for by the owner on 2026-12-22: the app felt slow. Every preview was a whole page running, up to 19 at once. Named after the files in it, a picture can't be wrong, and nothing depends on it. |
+| 69 | The sidebar and the review sheet slide over a page that is laid out once. | Animating their width laid out everything beside them on every frame. The page keeps its wide layout meanwhile, because the narrow one would cut off what still has to move. |
+| 70 | Controls show a choice before its mockups are there, and a clicked link is marked at once. | Building the frames of a mockup takes the browser several frames, and a click without an answer reads as a missed one. |
+| 71 | All tabs share one stream of events, held under a Web Lock; hidden tabs refresh when they are looked at. | Browsers allow six connections to an address, so the seventh tab never loaded. |
+| 72 | A preference goes into the cookie as it is now, and the other tabs follow at once. | Each tab wrote its whole old copy, and undid what another had changed. |
+| 73 | A mockup's address is replaced, never set as the `src` of a frame that is there. | Every change of `src` is a step in the browser's history, so Back went through old themes instead of leaving the round. |
+| 74 | The version is 1.0.0. From here a fix raises the last number, a compatible feature the middle one, and a change that breaks files or commands the first. | The owner: it is the first version that is fully ready to be used. Agents and saved sets depend on the contract, so its number should say when that breaks. |
+| 75 | Others install a built package attached to each release, not the repository. | `npm install -g` from git fails: npm passes the global setting on to the build it runs inside. Built once, it also needs no compiler and installs in seconds on every system. |
+| 76 | The repository is public under MIT. Anyone can open issues and pull requests, only the maintainer merges. CI runs on Linux, macOS and Windows, and only while the repository is public. | Chosen by the owner on 2026-12-22. GitHub's standard runners are free for public repositories, and nobody here has all three systems. |
+| 77 | A mockup can't load `feedback.json`, although it lies between its files. | Its scripts could read what the user said about it and the other designs, which §12 rules out. |
+| 78 | The `design-rounds` skill is maintained in this repository and ships in the package. `Dauwt/skills` carries an identical copy, next to the owner's other skills (revises 1). | It describes this app's commands, so both have to change together, and what someone installs matches their version. |
+| 79 | A round has as many variations as the user asks for, four by default in the first one, and the interview has no limit of questions. | Decided by the owner on 2026-12-22. Many variations cost time and tokens, and a round built on a shallow understanding costs more. |

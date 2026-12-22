@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "desktop-1440",
+  "name": "Desktop 1440 x 900",
+  "kind": "desktop",
+  "platform": "generic",
+  "browser": "chrome-desktop",
+  "dpr": 1,
+  "screenRadius": 0,
+  "bezel": {
+    "width": 12,
+    "color": "#111111",
+    "radius": 4
+  },
+  "orientations": {
+    "landscape": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "safeArea": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "none",
+        "height": 0
+      },
+      "homeIndicator": false,
+      "cutout": {
+        "type": "none"
+      }
+    }
+  },
+  "sources": [],
+  "notes": "Generic display, not a real product."
+}

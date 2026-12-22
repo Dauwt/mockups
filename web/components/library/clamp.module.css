@@ -1,0 +1,4 @@
+.text { display: block; }
+.short { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.more { margin-top: 2px; color: var(--ink); font-weight: 500; }
+.more:hover { text-decoration: underline; text-underline-offset: 3px; }

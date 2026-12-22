@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "macbook-air-13",
+  "name": "MacBook Air 13-inch (M2/M3)",
+  "kind": "laptop",
+  "platform": "macos",
+  "year": 2024,
+  "browser": "chrome-macos",
+  "dpr": 2,
+  "screenRadius": 10,
+  "bezel": {
+    "width": 20,
+    "color": "#1d1d1f",
+    "radius": 18
+  },
+  "orientations": {
+    "landscape": {
+      "viewport": {
+        "width": 1470,
+        "height": 956
+      },
+      "safeArea": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "none",
+        "height": 0
+      },
+      "homeIndicator": false,
+      "cutout": {
+        "type": "none"
+      }
+    }
+  },
+  "sources": [
+    "https://support.apple.com/en-us/118551"
+  ],
+  "notes": "Viewport is the default scaled resolution (1470 x 956); the notch is out of scope because full-screen content and browser windows both sit below it. Estimated: display corner radius and bezel width."
+}

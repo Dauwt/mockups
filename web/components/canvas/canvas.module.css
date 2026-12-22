@@ -1,0 +1,32 @@
+/* `clip`, not `hidden`: a page inside a frame or a focused element could scroll `hidden` and shift everything. */
+.canvas { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: clip; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.content { position: absolute; left: 0; top: 0; width: max-content; transform-origin: 0 0; visibility: hidden; }
+.canvas[data-ready] > .content { visibility: visible; }
+/* Only while it moves; at rest this would leave zoomed mockups blurred. */
+.canvas[data-moving] > .content { will-change: transform; }
+.overlay { position: absolute; inset: 0; pointer-events: none; cursor: auto; }
+.overlay > * { pointer-events: auto; }
+
+.frame { position: relative; }
+.shield { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; cursor: inherit; }
+.shield:focus-visible { outline: none; }
+.opens { cursor: pointer; }
+.frame[data-open] > .shield { display: none; }
+
+/*
+ * The ring keeps its thickness at every zoom, and clears the device's side buttons. Selected is thick and bright, hover
+ * thin and dim, so they can be told apart without seeing the colour. Selecting shows at once; only hover fades.
+ */
+.frame [data-frame-root] { outline: calc(1.5px / var(--canvas-scale, 1)) solid transparent; outline-offset: calc(4px + 2px / var(--canvas-scale, 1)); transition: outline-color var(--t-fast) var(--ease); }
+.frame:not([data-active]):has(> .shield:hover) [data-frame-root] { outline-color: var(--line-strong); }
+.frame[data-active] [data-frame-root], .frame:has(> .shield:focus-visible) [data-frame-root] { outline-color: var(--ring, var(--accent)); outline-width: calc(3px / var(--canvas-scale, 1)); transition: none; }
+
+.canvas[data-hand] .frame > .shield, .canvas[data-dragging] .frame > .shield { display: block; cursor: inherit; }
+.canvas[data-dragging] { cursor: grabbing; }
+
+/* The outer box is moved by the canvas; the inner one is what shows and fades in. */
+.float { position: absolute; left: 0; top: 0; }
+.float > div { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 10px; background: var(--raised); box-shadow: var(--shadow-2), 0 0 0 1px var(--line); animation: float var(--t-base) var(--ease-out); }
+@keyframes float { from { opacity: 0; transform: translateY(6px); } }
+/* Fixed, because it's placed in the window. The canvas moves it at once; only its arrival is animated. */
+.card { position: fixed; z-index: 1; overflow: auto; border-radius: var(--r-lg); background: var(--raised); color: var(--ink); box-shadow: var(--shadow-3), 0 0 0 1px var(--line); cursor: auto; user-select: text; -webkit-user-select: text; animation: float var(--t-base) var(--ease-out); }

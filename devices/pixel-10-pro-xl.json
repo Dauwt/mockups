@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "pixel-10-pro-xl",
+  "name": "Pixel 10 Pro XL",
+  "kind": "phone",
+  "platform": "android",
+  "year": 2025,
+  "browser": "chrome-android",
+  "dpr": 3,
+  "screenRadius": 52,
+  "bezel": {
+    "width": 19,
+    "color": "#222326"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 448,
+        "height": 997
+      },
+      "safeArea": {
+        "top": 70,
+        "right": 0,
+        "bottom": 24,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 70
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "top",
+        "diameter": 30.2,
+        "inset": 19.7,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "right",
+          "offset": 281,
+          "length": 77
+        },
+        {
+          "edge": "right",
+          "offset": 401,
+          "length": 134
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 997,
+        "height": 448
+      },
+      "safeArea": {
+        "top": 28,
+        "right": 0,
+        "bottom": 24,
+        "left": 70
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 28
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "left",
+        "diameter": 30.2,
+        "inset": 19.7,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 281,
+          "length": 77
+        },
+        {
+          "edge": "top",
+          "offset": 401,
+          "length": 134
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://github.com/vinenastudio/knobs/blob/main/packages/devknobs/src/engine/mockdata.ts",
+    "https://github.com/vinenastudio/knobs/blob/main/packages/devknobs/src/engine/browserui.ts"
+  ],
+  "notes": "Screen is the display's pixels at its default density. 2992 px is 997.3, and Chrome gives whole pixels. Bezel, corner, punch hole and buttons measured on Google's emulator frame. Estimated: the status bar (70) is derived from the punch hole; landscape status bar as on the Pixel 8. Gesture navigation assumed."
+}

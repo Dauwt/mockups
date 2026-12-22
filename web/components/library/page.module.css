@@ -1,0 +1,3 @@
+.page { flex: 1; min-height: 0; overflow: auto; border-radius: var(--r-lg); background: var(--surface); }
+.inner { container-type: inline-size; max-width: 1480px; margin: 0 auto; padding: 32px 40px 56px; }
+@media (max-width: 860px) { .inner { padding: 22px 18px 40px; } }

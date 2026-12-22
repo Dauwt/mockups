@@ -1,0 +1,11 @@
+.feed { display: flex; flex-direction: column; gap: 18px; container-type: inline-size; }
+.day { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 20px; }
+.day > h3 { margin: 0; color: var(--muted); font-size: inherit; font-weight: 500; letter-spacing: normal; }
+.sets { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.name { font-weight: 600; }
+.name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.line { margin: 2px 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.line b { color: var(--ink); font-weight: 500; }
+.line a { color: var(--ink); }
+.line a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 480px) { .day { grid-template-columns: minmax(0, 1fr); } }

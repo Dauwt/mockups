@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "ipad-10",
+  "name": "iPad (10th generation)",
+  "kind": "tablet",
+  "platform": "ipados",
+  "year": 2022,
+  "browser": "safari-ipad",
+  "dpr": 2,
+  "screenRadius": 25,
+  "bezel": {
+    "width": 40,
+    "color": "#1d1d1f"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "safeArea": {
+        "top": 32,
+        "right": 0,
+        "bottom": 20,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 32
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 690,
+          "length": 56
+        },
+        {
+          "edge": "right",
+          "offset": 80,
+          "length": 46
+        },
+        {
+          "edge": "right",
+          "offset": 136,
+          "length": 46
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "safeArea": {
+        "top": 32,
+        "right": 0,
+        "bottom": 20,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 32
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "left",
+          "offset": 74,
+          "length": 56
+        },
+        {
+          "edge": "top",
+          "offset": 80,
+          "length": 46
+        },
+        {
+          "edge": "top",
+          "offset": 136,
+          "length": 46
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://support.apple.com/guide/ipad/ipad-10th-generation-ipad1868a02c/ipados",
+    "https://screens.guide/data/v1/devices.json",
+    "https://screens.guide/"
+  ],
+  "notes": "Safe areas are the iPadOS 26 and 27 values (status bar 32, home indicator 20); iPadOS 17 and 18 had a status bar of 24. Estimated: corner radius 25 is the simulator profile of the iPad (A16), which shares the 10th generation's chassis; bezel width. Top button (Touch ID) at the top-right corner, volume on the right edge, per Apple. Button offsets and lengths are rough estimates of the real layout (side and order are right, positions are not measured)."
+}

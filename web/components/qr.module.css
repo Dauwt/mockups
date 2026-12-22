@@ -1,0 +1,5 @@
+.panel { width: 232px; padding: 16px; text-align: center; }
+/* Readers need dark on white in both themes; the image brings its own white. */
+.code { height: 200px; overflow: hidden; border-radius: var(--r-md); background: var(--fill); }
+.code img { display: block; }
+.panel p { margin: 12px 0 0; color: var(--muted); font-size: var(--text-sm); }

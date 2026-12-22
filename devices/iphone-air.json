@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "id": "iphone-air",
+  "name": "iPhone Air",
+  "kind": "phone",
+  "platform": "ios",
+  "year": 2025,
+  "browser": "safari-iphone",
+  "dpr": 3,
+  "screenRadius": 62,
+  "bezel": {
+    "width": 15.3,
+    "color": "#3a3a3c"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 420,
+        "height": 912
+      },
+      "safeArea": {
+        "top": 68,
+        "right": 0,
+        "bottom": 34,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 54
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "island",
+        "edge": "top",
+        "width": 125.33,
+        "height": 36.67,
+        "inset": 20
+      },
+      "buttons": [
+        {
+          "edge": "left",
+          "offset": 185,
+          "length": 42
+        },
+        {
+          "edge": "left",
+          "offset": 257,
+          "length": 68
+        },
+        {
+          "edge": "left",
+          "offset": 343,
+          "length": 68
+        },
+        {
+          "edge": "right",
+          "offset": 281,
+          "length": 107
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 912,
+        "height": 420
+      },
+      "safeArea": {
+        "top": 0,
+        "right": 68,
+        "bottom": 20,
+        "left": 68
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 0
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "island",
+        "edge": "left",
+        "width": 125.33,
+        "height": 36.67,
+        "inset": 20
+      },
+      "buttons": [
+        {
+          "edge": "bottom",
+          "offset": 185,
+          "length": 42
+        },
+        {
+          "edge": "bottom",
+          "offset": 257,
+          "length": 68
+        },
+        {
+          "edge": "bottom",
+          "offset": 343,
+          "length": 68
+        },
+        {
+          "edge": "top",
+          "offset": 281,
+          "length": 107
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://screens.guide/data/v1/devices.json",
+    "https://github.com/vinenastudio/knobs/blob/main/packages/devknobs/src/engine/mockdata.ts",
+    "https://github.com/vinenastudio/knobs/blob/main/packages/devknobs/src/engine/browserui.ts"
+  ],
+  "notes": "Screen, insets and corner radius measured in the iOS 27 simulator (screens.guide). Bezel and buttons measured on Apple's product images. Its island sits 6 lower than on the iPhone 17."
+}

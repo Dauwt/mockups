@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "laptop-1536",
+  "name": "Windows laptop 1536 x 864",
+  "kind": "laptop",
+  "platform": "windows",
+  "browser": "chrome-windows",
+  "dpr": 1.25,
+  "screenRadius": 0,
+  "bezel": {
+    "width": 18,
+    "color": "#1b1b1d",
+    "radius": 14
+  },
+  "orientations": {
+    "landscape": {
+      "viewport": {
+        "width": 1536,
+        "height": 864
+      },
+      "safeArea": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "none",
+        "height": 0
+      },
+      "homeIndicator": false,
+      "cutout": {
+        "type": "none"
+      }
+    }
+  },
+  "sources": [
+    "https://testgrid.io/blog/common-screen-resolutions/"
+  ],
+  "notes": "A 1920 x 1080 panel at 125%, a common Windows laptop size. Not one product. Estimated: bezel."
+}

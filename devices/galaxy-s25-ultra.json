@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "id": "galaxy-s25-ultra",
+  "name": "Galaxy S25 Ultra",
+  "kind": "phone",
+  "platform": "android",
+  "year": 2025,
+  "browser": "chrome-android",
+  "dpr": 3.5,
+  "screenRadius": 18,
+  "bezel": {
+    "width": 12,
+    "color": "#2f3033"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 412,
+        "height": 891
+      },
+      "safeArea": {
+        "top": 45,
+        "right": 0,
+        "bottom": 24,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 45
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "top",
+        "diameter": 20,
+        "inset": 12.5,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "right",
+          "offset": 205,
+          "length": 88
+        },
+        {
+          "edge": "right",
+          "offset": 325,
+          "length": 52
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 891,
+        "height": 412
+      },
+      "safeArea": {
+        "top": 24,
+        "right": 0,
+        "bottom": 24,
+        "left": 45
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 24
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "left",
+        "diameter": 20,
+        "inset": 12.5,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 205,
+          "length": 88
+        },
+        {
+          "edge": "top",
+          "offset": 325,
+          "length": 52
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://yesviz.com/devices/samsung-s25-ultra/",
+    "https://screensizechecker.com/devices/android-viewport-sizes",
+    "https://screens.guide/data/v1/devices.json"
+  ],
+  "notes": "412 x 891 is the 1440 x 3120 panel at 3.5; some databases list 480 x 1040 instead. The pixel ratio is 2.625 when the phone is set to FHD+. Estimated: safe areas and status bar are the 360 x 780 dp hole-punch emulator's, not a Samsung measurement; punch-hole size, corner radius, bezel and buttons. Gesture navigation assumed (One UI defaults to 3 buttons, a 48 dp bar)."
+}

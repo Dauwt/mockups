@@ -1,0 +1,22 @@
+.about { flex: none; color: var(--muted); font-size: var(--text-sm); }
+
+.panel { width: 392px; max-width: calc(100vw - 16px); max-height: min(560px, calc(100vh - 16px)); padding: 0; overflow: hidden; }
+.panel:popover-open { display: flex; flex-direction: column; }
+.lists { flex: 1; min-height: 0; overflow: auto; padding: 6px; }
+.lists h2 { margin: 0; padding: 8px 10px 4px; color: var(--muted); font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; }
+.lists p { margin: 0; padding: 4px 10px 10px; color: var(--muted); }
+.lists section + section { margin-top: 6px; }
+
+/* Mark, title and time; below the title, where it is. */
+.row { flex: 1; min-width: 0; display: grid; grid-template-columns: 16px minmax(0, 1fr) auto auto; column-gap: 9px; align-items: center; padding: 7px 10px; border-radius: var(--r-md); transition: background var(--t-fast) var(--ease); }
+.row:hover, .row:focus-visible, .first { background: var(--fill); }
+.row:hover { background: var(--fill-hover); }
+.row > :first-child { justify-self: center; }
+.row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.row > time { grid-column: 3; color: var(--muted); font-size: var(--text-sm); white-space: nowrap; }
+.row > span { grid-column: 2 / 4; grid-row: 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: var(--text-sm); }
+/* Says what the first row does; the row itself is the link. */
+.row > em { grid-column: 4; grid-row: 1 / 3; margin-left: 5px; padding: 4px 11px; border-radius: var(--r-md); background: var(--accent); color: var(--accent-ink); font-style: normal; font-weight: 500; }
+.agent { display: flex; align-items: center; gap: 2px; }
+
+.setting { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); color: var(--muted); }

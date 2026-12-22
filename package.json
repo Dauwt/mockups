@@ -1,0 +1,70 @@
+{
+  "name": "@dauwt/mockups",
+  "version": "1.0.1",
+  "description": "The home of your design mockups: a local app where AI agents present HTML mockups on real devices and collect feedback.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dauwt/mockups.git"
+  },
+  "homepage": "https://github.com/Dauwt/mockups#readme",
+  "bugs": "https://github.com/Dauwt/mockups/issues",
+  "keywords": [
+    "design",
+    "mockups",
+    "prototyping",
+    "design-review",
+    "ai-agents",
+    "cli"
+  ],
+  "bin": {
+    "mockups": "dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "devices",
+    "skills",
+    "web/.next",
+    "!web/.next/cache",
+    "!web/.next/dev",
+    "!web/.next/diagnostics",
+    "!web/.next/trace*",
+    "!web/.next/types",
+    "web/next.config.mjs",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "npm run build:server && npm run build:web",
+    "build:server": "node scripts/clean.mjs && tsc -p tsconfig.json && node scripts/copy-assets.mjs",
+    "build:web": "next build web",
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p web/tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "pack": "node scripts/pack.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "marked": "^18.4.2",
+    "next": "^16.5.3",
+    "playwright-core": "^1.66.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

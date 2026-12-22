@@ -1,0 +1,19 @@
+/* Sizes in here are mockup pixels. Dividing by --canvas-scale gives a constant size on screen. */
+.frames { position: relative; animation: arrive var(--t-slow) var(--ease-out); }
+.figure { position: absolute; margin: 0; }
+.caption {
+  position: absolute; left: 0; top: 100%; display: flex; align-items: center; height: 24px; container-type: inline-size;
+  width: calc(100% * var(--canvas-scale) + 16px); margin-top: calc(8px / var(--canvas-scale));
+  transform: scale(calc(1 / var(--canvas-scale))); transform-origin: 0 0;
+  color: var(--on-canvas-muted); font-size: var(--text-sm); white-space: nowrap;
+}
+.name { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--on-canvas); font-weight: 500; }
+.size { flex: none; margin-left: 8px; font-variant-numeric: tabular-nums; }
+.action, button.action { flex: none; margin-left: 2px; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-sm); color: var(--on-canvas-muted); transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.action:hover, button.action:hover:not(:disabled) { color: var(--on-canvas); background: color-mix(in srgb, var(--on-canvas) 10%, transparent); }
+.action:focus-visible { outline-color: var(--ring); }
+@container (max-width: 190px) {
+  .size { display: none; }
+}
+
+@keyframes arrive { from { opacity: 0; transform: translateY(calc(8px / var(--canvas-scale))); } }

@@ -1,0 +1,23 @@
+/* Over the canvas's own shield. Not clipped: a pin at the edge of the page reaches over the device. */
+.layer { position: absolute; z-index: 3; pointer-events: none; --one: calc(1px / var(--canvas-scale, 1)); }
+.marking { pointer-events: auto; cursor: crosshair; }
+:is([data-hand], [data-dragging]) .marking { cursor: inherit; }
+
+.under, .box { position: absolute; pointer-events: none; border-radius: calc(3 * var(--one)); }
+/* Two lines, so one of them shows on any mockup. */
+.under { outline: calc(1.5 * var(--one)) solid var(--accent); box-shadow: 0 0 0 calc(2.5 * var(--one)) color-mix(in srgb, var(--raised) 70%, transparent); background: var(--accent-soft); }
+.box { outline: calc(2 * var(--one)) solid var(--accent); outline-offset: calc(2 * var(--one)); box-shadow: 0 0 0 calc(5 * var(--one)) color-mix(in srgb, var(--raised) 55%, transparent); }
+.area { outline-style: dashed; }
+.lost { outline-style: dotted; box-shadow: none; }
+
+.name {
+  position: absolute; left: 0; bottom: 100%; max-width: 280px; margin-bottom: calc(4 * var(--one)); padding: 3px 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  border-radius: var(--r-sm); background: var(--raised); color: var(--ink); box-shadow: var(--shadow-1), 0 0 0 1px var(--line-strong); font-size: var(--text-xs); line-height: 1.4;
+  transform: scale(var(--one-n, calc(1 / var(--canvas-scale, 1)))); transform-origin: 0 100%;
+}
+.below { bottom: auto; top: 100%; margin: calc(4 * var(--one)) 0 0; transform-origin: 0 0; }
+
+/* The tip is at this point. The pin stands above it and to the right, so what it points at stays free. */
+.spot { position: absolute; width: 0; height: 0; }
+.spot .pin { position: absolute; left: 0; bottom: 0; pointer-events: auto; touch-action: none; scale: calc(1 / var(--canvas-scale, 1)); transform-origin: 0 100%; }
+.leash { position: absolute; left: 0; top: 0; height: 0; border-top: calc(1.5 * var(--one)) solid var(--accent); transform-origin: 0 0; }

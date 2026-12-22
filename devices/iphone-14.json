@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "id": "iphone-14",
+  "name": "iPhone 14",
+  "kind": "phone",
+  "platform": "ios",
+  "year": 2022,
+  "browser": "safari-iphone",
+  "dpr": 3,
+  "screenRadius": 47.33,
+  "bezel": {
+    "width": 14,
+    "color": "#1f2023"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "safeArea": {
+        "top": 47,
+        "right": 0,
+        "bottom": 34,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 47
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "notch",
+        "edge": "top",
+        "width": 162,
+        "depth": 33
+      },
+      "buttons": [
+        {
+          "edge": "left",
+          "offset": 120,
+          "length": 22
+        },
+        {
+          "edge": "left",
+          "offset": 178,
+          "length": 48
+        },
+        {
+          "edge": "left",
+          "offset": 240,
+          "length": 48
+        },
+        {
+          "edge": "right",
+          "offset": 200,
+          "length": 76
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "safeArea": {
+        "top": 0,
+        "right": 47,
+        "bottom": 20,
+        "left": 47
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 0
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "notch",
+        "edge": "left",
+        "width": 162,
+        "depth": 33
+      },
+      "buttons": [
+        {
+          "edge": "bottom",
+          "offset": 120,
+          "length": 22
+        },
+        {
+          "edge": "bottom",
+          "offset": 178,
+          "length": 48
+        },
+        {
+          "edge": "bottom",
+          "offset": 240,
+          "length": 48
+        },
+        {
+          "edge": "top",
+          "offset": 200,
+          "length": 76
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://useyourloaf.com/blog/iphone-14-screen-sizes/",
+    "https://github.com/kylebshr/ScreenCorners/blob/main/README.md",
+    "https://screens.guide/data/v1/devices.json"
+  ],
+  "notes": "Estimated: notch size (~162 x 33 pt, derived from the iPhone 13/14 notch being ~20% narrower than the 12's ~210 x 30 pt). Landscape bottom inset 20 is the iOS 26 and 27 value (21 before). Button offsets and lengths are rough estimates of the real layout (side and order are right, positions are not measured)."
+}

@@ -1,0 +1,20 @@
+.dialog {
+  width: min(420px, calc(100vw - 32px)); margin: auto; padding: 0; border: 0; border-radius: var(--r-lg);
+  background: var(--raised); color: var(--ink); box-shadow: var(--shadow-3), 0 0 0 1px var(--line);
+  opacity: 0; transform: translateY(8px) scale(0.98);
+  transition: opacity var(--t-base) var(--ease), transform var(--t-slow) var(--ease-out), display var(--t-base) allow-discrete, overlay var(--t-base) allow-discrete;
+}
+.dialog[open] { opacity: 1; transform: none; }
+.dialog:not([open]) { pointer-events: none; }
+.dialog::backdrop { background: var(--scrim); opacity: 0; transition: opacity var(--t-base) var(--ease), display var(--t-base) allow-discrete, overlay var(--t-base) allow-discrete; }
+.dialog[open]::backdrop { opacity: 1; }
+@starting-style {
+  .dialog[open] { opacity: 0; transform: translateY(8px) scale(0.98); }
+  .dialog[open]::backdrop { opacity: 0; }
+}
+.dialog form { padding: 20px; }
+.dialog h2 { margin: 0 0 6px; font-size: var(--text-lg); }
+.dialog p { margin: 0; color: var(--muted); }
+.input { width: 100%; height: 36px; margin-top: 12px; padding: 0 11px; border: 0; border-radius: var(--r-md); background: var(--fill); box-shadow: inset 0 0 0 1px var(--line); }
+.input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }

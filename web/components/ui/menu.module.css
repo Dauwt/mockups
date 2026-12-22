@@ -1,0 +1,31 @@
+/* The usual size. In `:where()`, so a panel with its own size wins whatever order the styles load in. */
+:where(.panel) { padding: 5px; min-width: 190px; max-width: min(360px, calc(100vw - 16px)); max-height: min(460px, calc(100vh - 16px)); overflow: auto; }
+
+.panel {
+  /* It grows out of the button: from that side, around the point nearest to it. */
+  --from: 0 -10px;
+  position: fixed; inset: auto; margin: 0; border: 0; overscroll-behavior: contain;
+  border-radius: var(--r-lg); background: var(--raised); color: var(--ink); box-shadow: var(--shadow-3), 0 0 0 1px var(--line); outline: none;
+  opacity: 0; translate: var(--from); scale: 0.92;
+  transition: opacity var(--t-fast) var(--ease), translate var(--t-fast) var(--ease), scale var(--t-fast) var(--ease), display var(--t-fast) allow-discrete, overlay var(--t-fast) allow-discrete;
+}
+.panel[data-side="top"] { --from: 0 10px; }
+.panel[data-side="right"] { --from: -10px 0; }
+.panel[data-side="left"] { --from: 10px 0; }
+.panel:popover-open { opacity: 1; translate: none; scale: none; transition-duration: var(--t-fast), var(--t-slow), var(--t-slow), var(--t-fast), var(--t-fast); transition-timing-function: var(--ease), var(--ease-out), var(--ease-out); }
+@starting-style { .panel:popover-open { opacity: 0; translate: var(--from); scale: 0.92; } }
+
+/* A list is there to be clicked, so its rows are in place from the first frame. */
+.panel[role="menu"], .panel[role="menu"]:popover-open { translate: none; scale: none; }
+@starting-style { .panel[role="menu"]:popover-open { translate: none; scale: none; } }
+
+.item { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 30px; padding: 5px 9px; border-radius: var(--r-md); text-align: left; outline: none; scroll-margin: 5px; }
+.item > svg { color: var(--muted); }
+.item:focus, .item:active { background: var(--fill-hover); border-radius: var(--r-md); }
+.item:disabled { opacity: 0.5; }
+.item .text { flex: 1; min-width: 0; }
+.item .hint { color: var(--muted); font-size: var(--text-sm); }
+.item .check { color: var(--accent); }
+.danger, .danger > svg { color: var(--bad); }
+.label { padding: 7px 9px 4px; color: var(--muted); font-size: var(--text-xs); font-weight: 500; }
+.line { height: 1px; margin: 5px 9px; background: var(--line); }

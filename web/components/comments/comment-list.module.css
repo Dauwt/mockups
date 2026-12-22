@@ -1,0 +1,13 @@
+.comments ul { margin: 0 -8px 8px; padding: 0; list-style: none; }
+/* Flex, so the tooltip around the button takes no line. */
+.comments li { position: relative; display: flex; border-radius: var(--r-md); transition: background var(--t-fast) var(--ease); }
+.comments li:hover, .comments li[data-open] { background: var(--fill); }
+.row { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 8px 40px 8px 8px; border-radius: inherit; text-align: left; }
+.about { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; white-space: pre-line; }
+.where { overflow: hidden; color: var(--muted); font-size: var(--text-sm); text-overflow: ellipsis; white-space: nowrap; }
+.images { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; vertical-align: -2px; }
+.failed { display: flex; align-items: center; gap: 5px; color: var(--bad); font-size: var(--text-sm); }
+.comments button.remove { position: absolute; top: 4px; right: 4px; opacity: 0; }
+.comments li:hover .remove, .comments .remove:focus-visible { opacity: 1; }
+@media (hover: none) { .comments button.remove { opacity: 1; } }

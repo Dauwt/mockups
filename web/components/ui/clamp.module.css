@@ -1,0 +1,8 @@
+/* Wider than its text by the button's padding, so what is clipped never includes the focus ring. */
+.box { --limit: 120; position: relative; margin-inline: -8px; padding-inline: 8px; max-height: calc(var(--limit) * 1px); overflow: clip; overflow-anchor: none; transition: max-height var(--t-slow) var(--ease-out); }
+.box[data-open] { max-height: calc(var(--full) + 32px); padding-bottom: 32px; }
+/* Margins stay inside, so the measured height is the whole text. */
+.text { display: flow-root; }
+.box[data-long]:not([data-open]) .text { mask-image: linear-gradient(#000 calc(var(--limit) * 1px - 60px), transparent calc(var(--limit) * 1px - 26px)); }
+.more.more { position: absolute; bottom: 0; left: 0; height: 26px; padding: 0 8px; color: var(--ink); }
+.more.more:focus-visible { outline-offset: -2px; }

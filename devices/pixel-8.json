@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "id": "pixel-8",
+  "name": "Pixel 8",
+  "kind": "phone",
+  "platform": "android",
+  "year": 2023,
+  "browser": "chrome-android",
+  "dpr": 2.625,
+  "screenRadius": 40,
+  "bezel": {
+    "width": 16,
+    "color": "#222326"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 412,
+        "height": 915
+      },
+      "safeArea": {
+        "top": 50,
+        "right": 0,
+        "bottom": 24,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 50
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "top",
+        "diameter": 24,
+        "inset": 13,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "right",
+          "offset": 230,
+          "length": 58
+        },
+        {
+          "edge": "right",
+          "offset": 320,
+          "length": 104
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 915,
+        "height": 412
+      },
+      "safeArea": {
+        "top": 28,
+        "right": 0,
+        "bottom": 24,
+        "left": 50
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 28
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "left",
+        "diameter": 24,
+        "inset": 13,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 230,
+          "length": 58
+        },
+        {
+          "edge": "top",
+          "offset": 320,
+          "length": 104
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://screens.guide/data/v1/devices.json",
+    "https://screens.guide/",
+    "https://blisk.io/devices/details/pixel-8"
+  ],
+  "notes": "Insets measured in the Android 16 emulator (411.43 x 914.29 dp; top 50.29, landscape status bar 28.19, gesture bar 24) and rounded to whole px; the viewport uses Chrome's integer 412 x 915. Estimated: punch-hole diameter/inset (emulator gives only the 46.5 x 50.3 dp cutout box, centred), corner radius rounded from 39.62/38.86 dp. Gesture navigation assumed. Button offsets and lengths are rough estimates of the real layout (side and order are right, positions are not measured)."
+}

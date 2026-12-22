@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "id": "pixel-10",
+  "name": "Pixel 10",
+  "kind": "phone",
+  "platform": "android",
+  "year": 2025,
+  "browser": "chrome-android",
+  "dpr": 2.625,
+  "screenRadius": 55,
+  "bezel": {
+    "width": 21,
+    "color": "#222326"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 412,
+        "height": 923
+      },
+      "safeArea": {
+        "top": 69,
+        "right": 0,
+        "bottom": 24,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 69
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "top",
+        "diameter": 29.7,
+        "inset": 19.0,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "right",
+          "offset": 270,
+          "length": 77
+        },
+        {
+          "edge": "right",
+          "offset": 389,
+          "length": 134
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 923,
+        "height": 412
+      },
+      "safeArea": {
+        "top": 28,
+        "right": 0,
+        "bottom": 24,
+        "left": 69
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 28
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "left",
+        "diameter": 29.7,
+        "inset": 19.0,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 270,
+          "length": 77
+        },
+        {
+          "edge": "top",
+          "offset": 389,
+          "length": 134
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://github.com/vinenastudio/knobs/blob/main/packages/devknobs/src/engine/mockdata.ts",
+    "https://github.com/vinenastudio/knobs/blob/main/packages/devknobs/src/engine/browserui.ts"
+  ],
+  "notes": "Screen is the display's pixels at its default density. 2424 px is 923.4, and Chrome gives whole pixels. Bezel, corner, punch hole and buttons measured on Google's emulator frame. Estimated: the status bar (69) is derived from the punch hole, as Google publishes none for this model; landscape status bar as on the Pixel 8. Gesture navigation assumed."
+}

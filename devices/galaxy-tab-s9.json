@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "galaxy-tab-s9",
+  "name": "Galaxy Tab S9",
+  "kind": "tablet",
+  "platform": "android",
+  "year": 2023,
+  "browser": "chrome-android-tablet",
+  "dpr": 2,
+  "screenRadius": 20,
+  "bezel": {
+    "width": 36,
+    "color": "#2a2b2f"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 800,
+        "height": 1280
+      },
+      "safeArea": {
+        "top": 24,
+        "right": 0,
+        "bottom": 24,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 24
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "right",
+          "offset": 110,
+          "length": 50
+        },
+        {
+          "edge": "right",
+          "offset": 176,
+          "length": 80
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "safeArea": {
+        "top": 24,
+        "right": 0,
+        "bottom": 24,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 24
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 110,
+          "length": 50
+        },
+        {
+          "edge": "top",
+          "offset": 176,
+          "length": 80
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://1440px.com/screen-sizes/samsung-galaxy-tab-s9/",
+    "https://screenchord.app/galaxy-tab-s9",
+    "https://content.syndigo.com/asset/30c56509-df48-48eb-b16b-e2b5ba6f6d67/original.pdf",
+    "https://screens.guide/data/v1/devices.json"
+  ],
+  "notes": "Viewport/DPR confirmed (800 x 1280 @2). Estimated: status bar 24 and gesture bar 24 (screens.guide's Pixel Tablet, the same 800 x 1280 dp class, reads top 24 / bottom 32 with its taskbar-style bar; phones-style gesture pill assumed here); corner radius; bezel. Side key and volume sit together near the top of the right edge in portrait (top edge, left end, in landscape) per Samsung's user guide; their order is assumed. Button offsets and lengths are rough estimates of the real layout (side and order are right, positions are not measured)."
+}

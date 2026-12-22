@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "dell-xps-13",
+  "name": "Dell XPS 13 (9350)",
+  "kind": "laptop",
+  "platform": "windows",
+  "year": 2024,
+  "browser": "chrome-windows",
+  "dpr": 1.5,
+  "screenRadius": 0,
+  "bezel": {
+    "width": 12,
+    "color": "#1b1b1d",
+    "radius": 12
+  },
+  "orientations": {
+    "landscape": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "safeArea": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "none",
+        "height": 0
+      },
+      "homeIndicator": false,
+      "cutout": {
+        "type": "none"
+      }
+    }
+  },
+  "sources": [
+    "https://1440px.com/screen-sizes/dell-xps-13-9350/",
+    "https://screenchord.app/dell-xps-13"
+  ],
+  "notes": "The 1920 x 1200 panel at Windows' default 150%. Several 14-inch laptops share this size. Estimated: bezel."
+}

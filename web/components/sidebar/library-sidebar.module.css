@@ -1,0 +1,6 @@
+.project { position: relative; }
+.fold { position: absolute; left: 6px; top: 3px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--r-sm); color: var(--muted); transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+@media (max-width: 860px) { .fold { top: 7px; } }
+.fold:hover { background: var(--fill-hover); color: var(--ink); }
+.fold svg { transition: transform var(--t-base) var(--ease); }
+.fold[aria-expanded="true"] svg { transform: rotate(90deg); }

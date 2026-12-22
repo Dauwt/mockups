@@ -1,0 +1,5 @@
+# The same bytes on every system: checksums and tests depend on them.
+* text=auto eol=lf
+*.webp binary
+*.png binary
+*.woff2 binary

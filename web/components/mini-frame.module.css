@@ -1,0 +1,4 @@
+.mini, .live { position: absolute; inset: 0; overflow: hidden; }
+.mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; pointer-events: none; }
+.live iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; pointer-events: none; opacity: 0; transition: opacity var(--t-slow) var(--ease); }
+.live iframe[data-ready] { opacity: 1; }

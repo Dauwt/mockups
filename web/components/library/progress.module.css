@@ -1,0 +1,5 @@
+.progress { display: flex; align-items: center; gap: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.progress b { color: var(--ink); font-weight: 600; }
+.bar { display: flex; gap: 2px; width: 140px; height: 4px; border-radius: var(--r-sm); overflow: hidden; background: var(--fill-active); }
+.bar i { background: var(--ok); }
+.bar .converging { background: var(--warn); }

@@ -1,0 +1,30 @@
+/* The dock only centres the bar and lets the canvas be used beside it. */
+.dock { position: absolute; left: 12px; right: 12px; bottom: 14px; display: flex; justify-content: center; container: toolbar / inline-size; }
+.dock.dock { pointer-events: none; }
+.bar { display: flex; align-items: center; gap: 6px; max-width: 100%; padding: 5px; border-radius: var(--r-lg); background: var(--raised); box-shadow: var(--shadow-2), 0 0 0 1px var(--line); pointer-events: auto; }
+/* A panel is a child of the bar too, and must not be laid out as one of its groups. */
+.bar > :not(:first-child, [popover]) { position: relative; margin-left: 7px; }
+.bar > :not(:first-child, [popover])::before { content: ""; position: absolute; left: -7px; top: 6px; bottom: 6px; width: 1px; background: var(--line); }
+.comments { display: flex; align-items: center; gap: 2px; }
+/* Never narrower than its arrows and the count: the names shorten first. */
+.states { display: flex; align-items: center; flex: 0 1 auto; min-width: 210px; }
+/* A fixed width, so the arrows stay under the pointer while stepping. */
+.states button.state { width: 236px; flex: 0 1 236px; }
+.states button.state > span:first-child { flex: 1; text-align: left; }
+.devices { display: flex; flex: 0 1 auto; min-width: 58px; }
+.devices > button { flex: 0 1 auto; min-width: 0; }
+
+@container toolbar (max-width: 660px) {
+  .devices > button > span { display: none; }
+}
+
+@container toolbar (max-width: 460px) {
+  .bar { gap: 2px; }
+  .states { min-width: 124px; }
+  .states button.state { flex: 1 1 60px; min-width: 60px; padding: 0 2px; }
+  .states button.state > span:first-child { display: none; }
+  .devices { min-width: 30px; }
+  .devices > button { padding: 0 7px; } .devices > button > svg:last-child { display: none; }
+  .bar > :not(:first-child, [popover]) { margin-left: 3px; } .bar > :not(:first-child, [popover])::before { display: none; }
+  .bar > :last-child:not(:only-child, [popover]) { display: none; }
+}

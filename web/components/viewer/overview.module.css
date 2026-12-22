@@ -1,0 +1,20 @@
+/* As in frames.module.css, dividing by --canvas-scale gives a constant size on screen. */
+.overview { display: grid; align-items: end; animation: arrive var(--t-slow) var(--ease-out); }
+.group { position: relative; }
+.group::before {
+  content: ""; position: absolute; inset: calc(-10px / var(--canvas-scale)); border-radius: calc(12px / var(--canvas-scale));
+  background: transparent; transition: background var(--t-fast) var(--ease);
+}
+.group:hover::before { background: color-mix(in srgb, var(--on-canvas) 6%, transparent); }
+.group[aria-current]::before { box-shadow: 0 0 0 calc(2px / var(--canvas-scale)) var(--ring); }
+.group:has(:focus-visible)::before { box-shadow: 0 0 0 calc(3px / var(--canvas-scale)) var(--ring); }
+.devices { position: relative; } .devices > div { position: absolute; }
+.label {
+  position: absolute; left: 0; bottom: 100%; display: flex; align-items: center; gap: 8px; height: 22px;
+  width: calc(100% * var(--canvas-scale)); margin-bottom: calc(14px / var(--canvas-scale));
+  transform: scale(calc(1 / var(--canvas-scale))); transform-origin: 0 100%; color: var(--on-canvas); white-space: nowrap;
+}
+.label button { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.label small { color: var(--on-canvas-muted); font-size: var(--text-sm); }
+
+@keyframes arrive { from { opacity: 0; transform: scale(0.985); } }

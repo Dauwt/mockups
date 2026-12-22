@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "ipad-mini-a17-pro",
+  "name": "iPad mini (A17 Pro)",
+  "kind": "tablet",
+  "platform": "ipados",
+  "year": 2024,
+  "browser": "safari-ipad",
+  "dpr": 2,
+  "screenRadius": 21.5,
+  "bezel": {
+    "width": 44,
+    "color": "#2c2c2e"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 744,
+        "height": 1133
+      },
+      "safeArea": {
+        "top": 32,
+        "right": 0,
+        "bottom": 20,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 32
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 82,
+          "length": 65
+        },
+        {
+          "edge": "top",
+          "offset": 160,
+          "length": 65
+        },
+        {
+          "edge": "top",
+          "offset": 634,
+          "length": 110
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 1133,
+        "height": 744
+      },
+      "safeArea": {
+        "top": 32,
+        "right": 0,
+        "bottom": 20,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 32
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "left",
+          "offset": 597,
+          "length": 65
+        },
+        {
+          "edge": "left",
+          "offset": 519,
+          "length": 65
+        },
+        {
+          "edge": "left",
+          "offset": 0,
+          "length": 110
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://screens.guide/data/v1/devices.json",
+    "https://github.com/vinenastudio/knobs/blob/main/packages/devknobs/src/engine/mockdata.ts"
+  ],
+  "notes": "Screen, insets and corner radius measured in the iPadOS 27 simulator. Buttons from Apple's drawing: volume and top button are both on the top edge. Estimated: the bezel is thinned from 60 to match how the other iPads are drawn."
+}

@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "id": "iphone-15",
+  "name": "iPhone 15",
+  "kind": "phone",
+  "platform": "ios",
+  "year": 2023,
+  "browser": "safari-iphone",
+  "dpr": 3,
+  "screenRadius": 55,
+  "bezel": {
+    "width": 12,
+    "color": "#2b2c2e"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "safeArea": {
+        "top": 59,
+        "right": 0,
+        "bottom": 34,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 54
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "island",
+        "edge": "top",
+        "width": 126,
+        "height": 37.33,
+        "inset": 11
+      },
+      "buttons": [
+        {
+          "edge": "left",
+          "offset": 116,
+          "length": 22
+        },
+        {
+          "edge": "left",
+          "offset": 176,
+          "length": 50
+        },
+        {
+          "edge": "left",
+          "offset": 240,
+          "length": 50
+        },
+        {
+          "edge": "right",
+          "offset": 205,
+          "length": 78
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 852,
+        "height": 393
+      },
+      "safeArea": {
+        "top": 0,
+        "right": 59,
+        "bottom": 20,
+        "left": 59
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 0
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "island",
+        "edge": "left",
+        "width": 126,
+        "height": 37.33,
+        "inset": 11
+      },
+      "buttons": [
+        {
+          "edge": "bottom",
+          "offset": 116,
+          "length": 22
+        },
+        {
+          "edge": "bottom",
+          "offset": 176,
+          "length": 50
+        },
+        {
+          "edge": "bottom",
+          "offset": 240,
+          "length": 50
+        },
+        {
+          "edge": "top",
+          "offset": 205,
+          "length": 78
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://useyourloaf.com/blog/iphone-15-screen-sizes/",
+    "https://github.com/kylebshr/ScreenCorners/blob/main/README.md",
+    "https://betterprogramming.pub/dynamic-island-animation-5869fbce41e6",
+    "https://www.appetiteui.com/glossary/dynamic-island",
+    "https://screens.guide/data/v1/devices.json"
+  ],
+  "notes": "Estimated: Dynamic Island idle size (126 x 37.33 pt, 11 pt from the top) is the community figure; Apple doesn't publish it. Landscape bottom inset 20 is the iOS 26 and 27 value (21 before). Button offsets and lengths are rough estimates of the real layout (side and order are right, positions are not measured)."
+}

@@ -1,0 +1,32 @@
+.footer { display: flex; flex-direction: column; gap: 6px; flex: none; padding: 12px 20px; border-top: 1px solid var(--line); }
+.status, .error { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: var(--text-sm); }
+.status { color: var(--muted); }
+.error { color: var(--bad); }
+
+.sent { display: flex; gap: 12px; min-height: 64px; padding: 4px 0 8px; }
+.sent:focus-visible { outline: 0; }
+.mark { display: grid; flex: none; width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; background: var(--ok-bg); color: var(--ok); }
+.mark path { stroke-dasharray: 1; }
+.about { flex: 1; min-width: 0; }
+.about p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
+.about p:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.about b { color: var(--ink); font-size: var(--text-md); font-weight: 600; }
+.about time { flex: none; }
+
+/* Just sent: the mark arrives, its check is drawn, and the words follow. */
+.sent[data-fresh] .mark { animation: arrive var(--t-slow) var(--ease-out) both; }
+.sent[data-fresh] .mark path { animation: draw var(--t-slow) var(--ease) var(--t-fast) both; }
+.sent[data-fresh] .about p { animation: rise var(--t-slow) var(--ease-out) var(--t-fast) both; }
+.sent[data-fresh] .about p + p { animation-delay: var(--t-base); }
+@keyframes arrive { from { opacity: 0; transform: scale(0.5); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+.approve span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.approved { display: flex; align-items: center; justify-content: center; gap: 7px; height: 36px; margin: 0; color: var(--ok); font-weight: 500; }
+.approved span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.next { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 0 1px; color: var(--muted); font-size: var(--text-sm); transition: color var(--t-fast) var(--ease); }
+.next:hover { color: var(--ink); }
+.next span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 860px) { .footer { position: sticky; bottom: 0; z-index: 1; background: var(--surface); } }

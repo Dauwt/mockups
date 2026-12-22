@@ -1,0 +1,41 @@
+name: Something is broken
+description: The app, a command or a device doesn't do what it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got instead. Leave out private designs, tokens and paths.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1. mockups present home/r1
+        2. Open the round, and press C
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [Linux, macOS, Windows]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: From `mockups --version` and `node --version`, and your browser if it is about the app
+      placeholder: mockups 1.0.1, Node 24.1, Firefox 146
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Output or log
+      description: From the command, or `mockups logs`
+      render: text

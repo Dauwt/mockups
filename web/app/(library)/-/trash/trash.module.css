@@ -1,0 +1,5 @@
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+.list li:last-child { border-bottom: 1px solid var(--line); }
+.list b { display: block; font-weight: 600; }
+.list small { color: var(--muted); font-size: var(--text-sm); }

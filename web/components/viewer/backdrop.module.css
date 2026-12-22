@@ -1,0 +1,10 @@
+/* Colours for what sits straight on the canvas. A chosen backdrop can be the opposite of the app's theme. */
+.backdrop {
+  --on-canvas: var(--ink); --on-canvas-muted: var(--muted); --ring: var(--accent);
+  --dot: color-mix(in srgb, var(--on-canvas) 10%, transparent);
+  background-color: var(--canvas, var(--bg));
+  background-image: radial-gradient(circle at 1px 1px, var(--dot) 0.6px, transparent 1.2px); background-size: 22px 22px;
+  transition: background-color var(--t-base) var(--ease);
+}
+.light { --on-canvas: color-mix(in srgb, black 90%, transparent); --on-canvas-muted: color-mix(in srgb, black 66%, transparent); --ring: color-mix(in oklab, var(--accent), black 25%); }
+.dark { --on-canvas: color-mix(in srgb, white 94%, transparent); --on-canvas-muted: color-mix(in srgb, white 72%, transparent); --ring: color-mix(in oklab, var(--accent), white 25%); }

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "id": "galaxy-s24",
+  "name": "Galaxy S24",
+  "kind": "phone",
+  "platform": "android",
+  "year": 2024,
+  "browser": "chrome-android",
+  "dpr": 3,
+  "screenRadius": 36,
+  "bezel": {
+    "width": 12,
+    "color": "#25262a"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "safeArea": {
+        "top": 45,
+        "right": 0,
+        "bottom": 24,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 45
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "top",
+        "diameter": 20,
+        "inset": 12,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "right",
+          "offset": 180,
+          "length": 80
+        },
+        {
+          "edge": "right",
+          "offset": 285,
+          "length": 48
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 780,
+        "height": 360
+      },
+      "safeArea": {
+        "top": 24,
+        "right": 0,
+        "bottom": 24,
+        "left": 45
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 24
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "left",
+        "diameter": 20,
+        "inset": 12,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 180,
+          "length": 80
+        },
+        {
+          "edge": "top",
+          "offset": 285,
+          "length": 48
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://yesviz.com/devices/samsung-s24/",
+    "https://blisk.io/devices/details/galaxy-s24",
+    "https://1440px.com/screen-sizes/samsung-galaxy-s24/",
+    "https://screens.guide/data/v1/devices.json"
+  ],
+  "notes": "Viewport/DPR confirmed (360 x 780 @3). Estimated: safe areas and status-bar heights are taken from screens.guide's generic 360 x 780 dp hole-punch Android emulator profile, not a Samsung measurement; punch-hole size, corner radius. Gesture navigation assumed (One UI defaults to 3-button navigation, a 48 dp bar). Volume key sits above the side key. Button offsets and lengths are rough estimates of the real layout (side and order are right, positions are not measured)."
+}

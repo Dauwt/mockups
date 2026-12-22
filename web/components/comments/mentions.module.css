@@ -1,0 +1,6 @@
+.panel { position: fixed; inset: auto; width: 300px; max-width: calc(100vw - 16px); max-height: 240px; margin: 0; padding: 5px; overflow: auto; border: 0; border-radius: var(--r-lg); background: var(--raised); color: var(--ink); box-shadow: var(--shadow-3), 0 0 0 1px var(--line); }
+.option { display: flex; align-items: center; gap: 9px; width: 100%; padding: 5px 7px; border-radius: var(--r-md); text-align: left; }
+.on { background: var(--fill-hover); }
+.option > span:last-child { flex: 1; min-width: 0; }
+.option b, .option small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-md); font-weight: 400; }
+.option small { color: var(--muted); font-size: var(--text-sm); }

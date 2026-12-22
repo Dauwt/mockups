@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "id": "iphone-17-pro-max",
+  "name": "iPhone 17 Pro Max",
+  "kind": "phone",
+  "platform": "ios",
+  "year": 2025,
+  "browser": "safari-iphone",
+  "dpr": 3,
+  "screenRadius": 62,
+  "bezel": {
+    "width": 15.3,
+    "color": "#3a3a3c"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 440,
+        "height": 956
+      },
+      "safeArea": {
+        "top": 62,
+        "right": 0,
+        "bottom": 34,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 54
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "island",
+        "edge": "top",
+        "width": 125.33,
+        "height": 36.67,
+        "inset": 14
+      },
+      "buttons": [
+        {
+          "edge": "left",
+          "offset": 186,
+          "length": 42
+        },
+        {
+          "edge": "left",
+          "offset": 258,
+          "length": 68
+        },
+        {
+          "edge": "left",
+          "offset": 344,
+          "length": 68
+        },
+        {
+          "edge": "right",
+          "offset": 282,
+          "length": 107
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 956,
+        "height": 440
+      },
+      "safeArea": {
+        "top": 0,
+        "right": 62,
+        "bottom": 20,
+        "left": 62
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 0
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "island",
+        "edge": "left",
+        "width": 125.33,
+        "height": 36.67,
+        "inset": 14
+      },
+      "buttons": [
+        {
+          "edge": "bottom",
+          "offset": 186,
+          "length": 42
+        },
+        {
+          "edge": "bottom",
+          "offset": 258,
+          "length": 68
+        },
+        {
+          "edge": "bottom",
+          "offset": 344,
+          "length": 68
+        },
+        {
+          "edge": "top",
+          "offset": 282,
+          "length": 107
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://screens.guide/data/v1/devices.json",
+    "https://github.com/vinenastudio/knobs/blob/main/packages/devknobs/src/engine/mockdata.ts",
+    "https://github.com/vinenastudio/knobs/blob/main/packages/devknobs/src/engine/browserui.ts"
+  ],
+  "notes": "Screen, insets and corner radius measured in the iOS 27 simulator (screens.guide). Bezel and buttons measured on Apple's product images. The iPhone 16 Pro Max has the same screen and insets."
+}

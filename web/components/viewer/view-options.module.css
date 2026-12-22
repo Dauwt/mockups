@@ -1,0 +1,8 @@
+.panel { width: 312px; padding: 14px; }
+.title, .row { display: flex; align-items: center; justify-content: space-between; font-weight: 500; }
+.row { margin-top: 10px; min-height: var(--control); }
+.swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0 14px; }
+.swatches button { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--muted); font-size: var(--text-xs); transition: color var(--t-fast) var(--ease); }
+.swatches i { width: 100%; height: 36px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px var(--line-strong); transition: box-shadow var(--t-fast) var(--ease); }
+.swatches button:hover, .swatches button[aria-pressed="true"] { color: var(--ink); }
+.swatches button[aria-pressed="true"] i { box-shadow: inset 0 0 0 1px var(--line-strong), 0 0 0 2px var(--raised), 0 0 0 4px var(--accent); }

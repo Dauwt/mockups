@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "surface-laptop-7-15",
+  "name": "Surface Laptop 7 15-inch",
+  "kind": "laptop",
+  "platform": "windows",
+  "year": 2024,
+  "browser": "chrome-windows",
+  "dpr": 1.7333,
+  "screenRadius": 6,
+  "bezel": {
+    "width": 18,
+    "color": "#1b1b1d",
+    "radius": 16
+  },
+  "orientations": {
+    "landscape": {
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "safeArea": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "none",
+        "height": 0
+      },
+      "homeIndicator": false,
+      "cutout": {
+        "type": "none"
+      }
+    }
+  },
+  "sources": [
+    "https://1440px.com/screen-sizes/surface-laptop-7-15/"
+  ],
+  "notes": "The 2496 x 1664 panel at its listed scale of 173%. Estimated: display corner radius and bezel."
+}

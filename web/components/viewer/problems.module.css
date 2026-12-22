@@ -1,0 +1,7 @@
+.problems { flex: none; max-height: 40%; overflow: auto; background: var(--bad-bg); color: var(--bad); border-bottom: 1px solid var(--line); }
+.problems summary { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; font-weight: 500; cursor: pointer; list-style: none; }
+.problems summary::-webkit-details-marker { display: none; }
+.chevron { margin-left: auto; transition: transform var(--t-base) var(--ease); }
+.problems[open] .chevron { transform: rotate(180deg); }
+.problems ul { margin: 0; padding: 2px 16px 12px 38px; color: var(--ink); font-size: var(--text-sm); }
+.problems li { overflow-wrap: anywhere; } .problems li + li { margin-top: 4px; }

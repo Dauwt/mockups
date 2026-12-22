@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "id": "iphone-se-3",
+  "name": "iPhone SE (3rd generation)",
+  "kind": "phone",
+  "platform": "ios",
+  "year": 2022,
+  "browser": "safari-iphone",
+  "dpr": 2,
+  "screenRadius": 0,
+  "bezel": {
+    "width": 14,
+    "color": "#1c1c1e",
+    "radius": 30
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 375,
+        "height": 667
+      },
+      "safeArea": {
+        "top": 20,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 20
+      },
+      "homeIndicator": false,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "left",
+          "offset": 8,
+          "length": 20
+        },
+        {
+          "edge": "left",
+          "offset": 56,
+          "length": 40
+        },
+        {
+          "edge": "left",
+          "offset": 110,
+          "length": 40
+        },
+        {
+          "edge": "right",
+          "offset": 40,
+          "length": 50
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 667,
+        "height": 375
+      },
+      "safeArea": {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 0
+      },
+      "homeIndicator": false,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "bottom",
+          "offset": 8,
+          "length": 20
+        },
+        {
+          "edge": "bottom",
+          "offset": 56,
+          "length": 40
+        },
+        {
+          "edge": "bottom",
+          "offset": 110,
+          "length": 40
+        },
+        {
+          "edge": "top",
+          "offset": 40,
+          "length": 50
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://screens.guide/data/v1/devices.json",
+    "https://screens.guide/",
+    "https://useyourloaf.com/blog/iphone-15-screen-sizes/"
+  ],
+  "notes": "Estimated: bezel width/radius (the real SE has ~60 px forehead and chin with a Home button, which the uniform-bezel schema can't express; buttons above the screen top are clamped to offsets near 0). Button offsets and lengths are rough estimates of the real layout (side and order are right, positions are not measured)."
+}

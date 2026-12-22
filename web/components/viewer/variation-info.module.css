@@ -1,0 +1,13 @@
+.line { position: absolute; left: 12px; top: 10px; display: flex; align-items: center; gap: 8px; max-width: min(720px, calc(100% - 24px)); height: 28px; padding: 0 8px; border-radius: var(--r-md); background: color-mix(in srgb, var(--canvas, var(--bg)) 92%, transparent); color: var(--on-canvas-muted); white-space: nowrap; transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.line b { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; color: var(--on-canvas); font-weight: 600; }
+.line span { flex: 0 1 auto; min-width: 40px; overflow: hidden; text-overflow: ellipsis; }
+.line:hover, .line[aria-expanded="true"] { background: color-mix(in oklab, var(--canvas, var(--bg)), var(--on-canvas) 12%); color: var(--on-canvas); }
+.line:focus-visible { outline-color: var(--ring); }
+
+.panel { width: 340px; padding: 16px; user-select: text; -webkit-user-select: text; }
+.panel h2 { margin: 0 0 6px; font-size: var(--text-lg); }
+.panel p { margin: 0; color: var(--muted); }
+.panel dl { margin: 0; }
+.panel dl > div { margin-top: 12px; }
+.panel dt { color: var(--muted); font-size: var(--text-sm); }
+.panel dd { margin: 2px 0 0; }

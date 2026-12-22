@@ -1,0 +1,34 @@
+/*
+ * Page changes and the theme switch, drawn by the browser from pictures of before and after (view transitions).
+ * components/ui/page-transition.tsx says when each one runs.
+ */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--t-fast); }
+
+/* The content of a page. Its pictures move inside its own box, so they never slide over the sidebar. */
+::view-transition-group(.page) { overflow-x: clip; animation-duration: var(--t-base); }
+::view-transition-old(.page), ::view-transition-new(.page) { width: auto; height: auto; mix-blend-mode: normal; }
+::view-transition-old(.page) { animation: page-out var(--t-fast) var(--ease) both; }
+::view-transition-new(.page) { animation: page-in var(--t-base) var(--ease-out) both; }
+::view-transition-new(.deeper) { --from: 14px 0; }
+::view-transition-new(.back) { --from: -14px 0; }
+::view-transition-new(.across) { --from: 0 6px; }
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; translate: var(--from, 0 0); } }
+
+/* A preview becoming its screen. The old picture stays on top until the mockup below it has had time to paint. */
+::view-transition-group(.morph) { overflow: clip; border-radius: var(--r-lg); animation-duration: var(--t-slow); animation-timing-function: var(--ease-out); }
+::view-transition-old(.morph), ::view-transition-new(.morph) { width: 100%; height: 100%; object-fit: cover; object-position: top; mix-blend-mode: normal; }
+::view-transition-new(.morph) { animation: none; }
+::view-transition-old(.morph) { z-index: 1; animation: morph-out var(--t-slow) var(--ease) both; }
+@keyframes morph-out { 0%, 55% { opacity: 1; } to { opacity: 0; } }
+
+/* Notifications float above a page that changes. */
+::view-transition-group(toasts), ::view-transition-new(toasts) { animation: none; }
+::view-transition-old(toasts) { display: none; }
+
+/* The app's theme: one cross-fade. Elements don't run their own colour transitions meanwhile. */
+:root[data-switching-theme] *, :root[data-switching-theme] *::before, :root[data-switching-theme] *::after, :root[data-switching-theme] *::backdrop { transition: none !important; }
+:root:active-view-transition-type(theme)::view-transition-group(root),
+:root:active-view-transition-type(theme)::view-transition-old(root),
+:root:active-view-transition-type(theme)::view-transition-new(root) { animation-duration: var(--t-base); animation-timing-function: var(--ease); }

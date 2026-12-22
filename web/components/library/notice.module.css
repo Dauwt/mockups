@@ -1,0 +1,5 @@
+.notice { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 12px; padding: 9px 12px; border-radius: var(--r-md); overflow-wrap: anywhere; }
+.notice svg { margin-top: 2px; }
+.notice span { min-width: 0; }
+.info { background: var(--fill); color: var(--muted); }
+.bad { background: var(--bad-bg); color: var(--bad); }

@@ -1,0 +1,5 @@
+/* Entry point. Shared rules live in styles/; a component's own rules live in its .module.css. */
+@import "@fontsource-variable/inter";
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/motion.css";

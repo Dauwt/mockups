@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "id": "galaxy-s25",
+  "name": "Galaxy S25",
+  "kind": "phone",
+  "platform": "android",
+  "year": 2025,
+  "browser": "chrome-android",
+  "dpr": 3,
+  "screenRadius": 36,
+  "bezel": {
+    "width": 12,
+    "color": "#25262a"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 360,
+        "height": 780
+      },
+      "safeArea": {
+        "top": 45,
+        "right": 0,
+        "bottom": 24,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 45
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "top",
+        "diameter": 20,
+        "inset": 12.5,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "right",
+          "offset": 180,
+          "length": 80
+        },
+        {
+          "edge": "right",
+          "offset": 285,
+          "length": 48
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 780,
+        "height": 360
+      },
+      "safeArea": {
+        "top": 24,
+        "right": 0,
+        "bottom": 24,
+        "left": 45
+      },
+      "statusBar": {
+        "style": "android",
+        "height": 24
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "punch-hole",
+        "edge": "left",
+        "diameter": 20,
+        "inset": 12.5,
+        "offset": "center"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 180,
+          "length": 80
+        },
+        {
+          "edge": "top",
+          "offset": 285,
+          "length": 48
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://1440px.com/screen-sizes/samsung-galaxy-s25/",
+    "https://sizzy.co/devices/samsung-galaxy-s25",
+    "https://screens.guide/data/v1/devices.json"
+  ],
+  "notes": "Screen and pixel ratio confirmed by two databases. Estimated: safe areas and status bar are the 360 x 780 dp hole-punch emulator's, not a Samsung measurement; punch-hole size, corner radius, bezel and buttons. Gesture navigation assumed (One UI defaults to 3 buttons, a 48 dp bar)."
+}

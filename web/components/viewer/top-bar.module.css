@@ -1,0 +1,14 @@
+.bar { container: top-bar / inline-size; display: flex; align-items: center; gap: 12px; flex: none; height: 48px; padding: 0 10px 0 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.where { display: flex; align-items: center; flex: 1; min-width: 0; }
+.set { flex: 0 20 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); transition: color var(--t-fast) var(--ease); }
+.set:hover { color: var(--ink); }
+.divider, .level { margin: 0 6px; color: var(--faint); } .level { margin-right: 0; }
+.bar h1 { flex: 0 2 auto; min-width: 48px; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-md); font-weight: 500; letter-spacing: 0; }
+.actions { display: flex; align-items: center; flex: none; gap: 2px; }
+
+@container top-bar (max-width: 720px) {
+  .wideOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@container top-bar (max-width: 700px) {
+  .set, .divider { display: none; }
+}

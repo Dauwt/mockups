@@ -1,0 +1,6 @@
+button.picker { flex: 0 1 auto; min-width: 72px; padding: 0 7px; gap: 6px; color: var(--ink); }
+button.picker[aria-expanded="true"] { background: var(--fill-active); }
+button.short { flex-shrink: 0; min-width: 0; }
+.value { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.detail { padding: 0 3px; display: inline-flex; align-items: center; flex: none; gap: 6px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.menu { min-width: 230px; }

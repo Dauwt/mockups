@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "id": "ipad-pro-13",
+  "name": "iPad Pro 13-inch (M4)",
+  "kind": "tablet",
+  "platform": "ipados",
+  "year": 2024,
+  "browser": "safari-ipad",
+  "dpr": 2,
+  "screenRadius": 30,
+  "bezel": {
+    "width": 28,
+    "color": "#1d1d1f"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 1032,
+        "height": 1376
+      },
+      "safeArea": {
+        "top": 32,
+        "right": 0,
+        "bottom": 20,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 32
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 880,
+          "length": 62
+        },
+        {
+          "edge": "right",
+          "offset": 80,
+          "length": 50
+        },
+        {
+          "edge": "right",
+          "offset": 140,
+          "length": 50
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 1376,
+        "height": 1032
+      },
+      "safeArea": {
+        "top": 32,
+        "right": 0,
+        "bottom": 20,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 32
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "left",
+          "offset": 90,
+          "length": 62
+        },
+        {
+          "edge": "top",
+          "offset": 80,
+          "length": 50
+        },
+        {
+          "edge": "top",
+          "offset": 140,
+          "length": 50
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://support.apple.com/en-us/108043",
+    "https://screens.guide/data/v1/devices.json",
+    "https://screens.guide/"
+  ],
+  "notes": "Safe areas are the iPadOS 26 and 27 values (status bar 32, home indicator 20); iPadOS 17 and 18 had a status bar of 24. Viewport 1032 x 1376 confirmed via the iPad Pro 13-inch (M5) simulator, which shares the M4's display and chassis. Estimated: corner radius 30 from that M5 simulator profile; bezel width. Button offsets and lengths are rough estimates of the real layout (side and order are right, positions are not measured)."
+}

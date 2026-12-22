@@ -1,0 +1,46 @@
+.palette {
+  width: min(600px, calc(100vw - 32px)); max-width: none; margin: 14vh auto auto; padding: 0; border: 0; border-radius: var(--r-lg); overflow: hidden;
+  background: var(--raised); color: var(--ink); box-shadow: var(--shadow-3), 0 0 0 1px var(--line);
+  opacity: 0; transform: translateY(-6px) scale(0.985);
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), display var(--t-fast) allow-discrete, overlay var(--t-fast) allow-discrete;
+}
+.palette[open] { opacity: 1; transform: none; transition-duration: var(--t-fast), var(--t-base), var(--t-fast), var(--t-fast); transition-timing-function: var(--ease), var(--ease-out); }
+.palette:not([open]) { pointer-events: none; }
+.palette::backdrop { background: var(--scrim); opacity: 0; transition: opacity var(--t-fast) var(--ease), display var(--t-fast) allow-discrete, overlay var(--t-fast) allow-discrete; }
+.palette[open]::backdrop { opacity: 1; }
+@starting-style {
+  .palette[open] { opacity: 0; transform: translateY(-6px) scale(0.985); }
+  .palette[open]::backdrop { opacity: 0; }
+}
+.palette[data-instant], .palette[data-instant]::backdrop { transition: none; }
+
+.field { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 14px 0 16px; border-bottom: 1px solid var(--line); }
+.field > svg { color: var(--muted); }
+.field input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; font-size: var(--text-lg); }
+.field input::placeholder { color: var(--faint); }
+
+.results { max-height: min(400px, 56vh); overflow: auto; overscroll-behavior: contain; padding: 4px 6px 6px; }
+.title { display: flex; justify-content: space-between; padding: 10px 10px 5px; color: var(--muted); font-size: var(--text-xs); font-weight: 500; }
+.title span { color: var(--faint); font-weight: 400; font-variant-numeric: tabular-nums; }
+.option { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 0 10px; border-radius: var(--r-md); cursor: pointer; scroll-margin: 6px; }
+.option > svg { color: var(--muted); }
+.active { background: var(--fill-hover); }
+.active > svg { color: var(--ink); }
+.name { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.option > kbd { margin-left: auto; }
+/* The innermost place is the most telling, so the outer ones give way first. */
+.context { display: flex; align-items: center; gap: 3px; flex: 1 1 0; min-width: 72px; justify-content: flex-end; color: var(--muted); font-size: var(--text-sm); white-space: nowrap; }
+.context span { overflow: hidden; text-overflow: ellipsis; flex: 0 4 auto; min-width: 24px; }
+.context span:last-child { flex-shrink: 1; }
+.context svg { color: var(--faint); }
+.option mark { background: none; color: var(--ink); }
+.name mark { background: var(--fill-active); border-radius: 3px; box-shadow: 0 0 0 1px var(--fill-active); }
+.none { margin: 0; padding: 28px 16px; text-align: center; color: var(--muted); overflow-wrap: anywhere; }
+.error { color: var(--bad); padding-block: 12px; }
+
+.hints { display: flex; gap: 16px; padding: 9px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--text-xs); }
+.hints span { display: inline-flex; align-items: center; gap: 4px; }
+.hints kbd { margin-right: 1px; }
+
+@media (max-width: 860px) { .palette { width: calc(100vw - 16px); margin-top: 8px; } }
+@media (pointer: coarse) { .hints { display: none; } .option { min-height: 42px; } }

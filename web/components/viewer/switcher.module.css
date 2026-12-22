@@ -1,0 +1,24 @@
+/* Rail */
+.rail {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px;
+  max-height: calc(100% - 136px); padding: 5px; overflow: auto; scrollbar-width: none;
+  border-radius: var(--r-lg); background: var(--raised); box-shadow: var(--shadow-2), 0 0 0 1px var(--line);
+}
+.thumb { display: flex; flex-direction: column; gap: 3px; width: 100px; padding: 4px 4px 2px; border-radius: var(--r-md); color: var(--muted); transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.thumb:hover { background: var(--fill); color: var(--ink); }
+.thumb[aria-current] { color: var(--ink); }
+.thumb:focus-visible { outline-offset: -2px; }
+.picture { position: relative; display: block; width: 100%; height: 60px; overflow: hidden; border-radius: 4px; background: var(--fill); box-shadow: 0 0 0 1px var(--line); transition: box-shadow var(--t-fast) var(--ease); }
+.thumb[aria-current] .picture { box-shadow: 0 0 0 2px var(--accent); }
+.letter { display: flex; align-items: center; justify-content: space-between; height: 18px; padding: 0 2px; font-size: var(--text-xs); font-weight: 600; }
+.letter .comments { margin-left: auto; margin-right: 5px; }
+
+/* Tabs */
+.tabs { display: flex; flex: none; height: 38px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tab { position: relative; display: flex; align-items: center; gap: 7px; flex: 0 1 auto; min-width: 84px; padding: 0 10px; color: var(--muted); font-weight: 500; white-space: nowrap; transition: color var(--t-fast) var(--ease); }
+.tab > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tab:hover, .tab[aria-current] { color: var(--ink); }
+.tab::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--accent); opacity: 0; transform: scaleX(0.6); transition: opacity var(--t-fast) var(--ease), transform var(--t-base) var(--ease-out); }
+.tab[aria-current]::after { opacity: 1; transform: none; }
+.tab:focus-visible { outline-offset: -3px; }
+@media (max-width: 860px) { .tab { flex-shrink: 0; max-width: 200px; } }

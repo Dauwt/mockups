@@ -1,0 +1,103 @@
+/*
+ * The design tokens. design/mockups/SPEC.md explains them; adding or changing one is a design change.
+ * Dark is the default theme. Surfaces go from `bg` (furthest back) to `raised` (closest).
+ */
+:root {
+  /* Surfaces */
+  --bg: #0f1011;
+  --surface: #17181a;
+  --raised: #202124;
+  --fill: rgba(255, 255, 255, 0.055);
+  --fill-hover: rgba(255, 255, 255, 0.09);
+  --fill-active: rgba(255, 255, 255, 0.13);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  /* Text */
+  --ink: #ececed;
+  --muted: #a0a1a6;
+  --faint: #8c8d93;
+
+  /* Accent: the primary action, the selection and what waits for the user. Nothing else. */
+  --accent: #f27a4b;
+  --accent-ink: #1c0d06;
+  --accent-soft: rgba(242, 122, 75, 0.15);
+
+  /* Meaning */
+  --ok: #7cc48a;
+  --ok-bg: rgba(124, 196, 138, 0.14);
+  --warn: #e0b05c;
+  --warn-bg: rgba(224, 176, 92, 0.14);
+  --info: #8fa9f5;
+  --info-bg: rgba(143, 169, 245, 0.14);
+  --bad: #f08a7c;
+  --bad-bg: rgba(240, 138, 124, 0.14);
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 4px 16px -4px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-3: 0 24px 64px -16px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+:root[data-ui="light"] {
+  --bg: #f3f4f5;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --fill: rgba(17, 20, 24, 0.045);
+  --fill-hover: rgba(17, 20, 24, 0.075);
+  --fill-active: rgba(17, 20, 24, 0.11);
+  --line: rgba(17, 20, 24, 0.09);
+  --line-strong: rgba(17, 20, 24, 0.17);
+  --scrim: rgba(17, 20, 24, 0.32);
+
+  --ink: #17191c;
+  --muted: #5c6068;
+  --faint: #656971;
+
+  --accent: #c94a1c;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(201, 74, 28, 0.1);
+
+  --ok: #227a3b;
+  --ok-bg: rgba(34, 122, 59, 0.1);
+  --warn: #8f5a06;
+  --warn-bg: rgba(178, 116, 14, 0.13);
+  --info: #3655c0;
+  --info-bg: rgba(54, 85, 192, 0.1);
+  --bad: #b83224;
+  --bad-bg: rgba(184, 50, 36, 0.1);
+
+  --shadow-1: 0 1px 2px rgba(17, 20, 24, 0.07);
+  --shadow-2: 0 4px 16px -4px rgba(17, 20, 24, 0.14), 0 1px 3px rgba(17, 20, 24, 0.08);
+  --shadow-3: 0 24px 64px -16px rgba(17, 20, 24, 0.28), 0 4px 12px rgba(17, 20, 24, 0.08);
+  color-scheme: light;
+}
+
+:root {
+  /* Type */
+  --font: "Inter Variable", Inter, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Code", monospace;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 15px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+
+  /* Shape. Controls are `r-md`, cards and panels `r-lg`; nothing is a full pill except dots and counts. */
+  --r-sm: 5px;
+  --r-md: 7px;
+  --r-lg: 12px;
+  --control: 30px;
+  --sidebar: 252px;
+  --sidebar-rail: 56px;
+  --sheet: 360px;
+
+  /* Motion: things answer at once and settle softly. */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 120ms;
+  --t-base: 200ms;
+  --t-slow: 340ms;
+}

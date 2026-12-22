@@ -1,0 +1,17 @@
+/* Bottom left, above the sidebar's inbox and the canvas controls: nothing the user may be about to click is covered. */
+.stack { position: fixed; left: 16px; bottom: 96px; z-index: 50; display: flex; flex-direction: column; gap: 8px; width: min(380px, calc(100vw - 32px)); pointer-events: none; transition: none var(--t-slow) var(--ease-out); }
+.filled { view-transition-name: toasts; }
+.toast {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 8px 8px 14px; border-radius: var(--r-lg); pointer-events: auto;
+  background: var(--raised); color: var(--ink); box-shadow: var(--shadow-3), 0 0 0 1px var(--line);
+  transition: opacity var(--t-base) var(--ease), transform var(--t-slow) var(--ease-out);
+}
+@starting-style { .toast { opacity: 0; transform: translateY(12px) scale(0.98); } }
+.leaving { opacity: 0; transform: scale(0.97); transition-duration: var(--t-fast); }
+.toast > svg { color: var(--muted); }
+.attention > svg { color: var(--accent); }
+.ok > svg { color: var(--ok); }
+.bad > svg { color: var(--bad); }
+.text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.4; }
+.text b { font-weight: 500; overflow-wrap: anywhere; }
+.text span { color: var(--muted); font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }

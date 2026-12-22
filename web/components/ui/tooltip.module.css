@@ -1,0 +1,12 @@
+.anchor { display: inline-flex; flex: none; }
+.tip {
+  position: fixed; z-index: 60; inset: auto; margin: 0; border: 0; pointer-events: none;
+  display: none; align-items: center; gap: 7px; padding: 4px 8px; border-radius: var(--r-sm);
+  background: var(--raised); color: var(--ink); box-shadow: var(--shadow-2), 0 0 0 1px var(--line);
+  font-size: var(--text-sm); font-weight: 500; width: max-content; max-width: min(320px, calc(100vw - 16px)); overflow-wrap: anywhere; text-align: left;
+  opacity: 0; transition: opacity var(--t-fast) var(--ease), display var(--t-fast) allow-discrete, overlay var(--t-fast) allow-discrete;
+}
+.tip:popover-open { display: flex; opacity: 1; }
+@starting-style { .tip:popover-open { opacity: 0; } }
+/* Moving along a row of controls, the names swap without fading. */
+.tip[data-warm] { transition: none; }

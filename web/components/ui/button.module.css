@@ -1,0 +1,29 @@
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none;
+  height: var(--control); padding: 0 11px; border-radius: var(--r-md);
+  font-weight: 500; white-space: nowrap; color: var(--ink);
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.button:active:not(:disabled) { transform: scale(0.97); }
+.button:disabled { opacity: 0.5; }
+.button svg { color: var(--muted); }
+
+.secondary { background: var(--fill); }
+.secondary:hover:not(:disabled) { background: var(--fill-hover); }
+.primary { background: var(--accent); color: var(--accent-ink); }
+.primary svg { color: inherit; }
+.primary:hover:not(:disabled) { background: color-mix(in oklab, var(--accent) 90%, var(--ink)); }
+.ghost { color: var(--muted); }
+.ghost:hover:not(:disabled) { background: var(--fill); color: var(--ink); }
+.danger { color: var(--bad); background: var(--bad-bg); }
+.danger svg { color: inherit; }
+.danger:hover:not(:disabled) { background: color-mix(in oklab, var(--bad) 22%, transparent); }
+
+.lg { height: 36px; padding: 0 14px; }
+.wide { width: 100%; }
+.wide:active:not(:disabled) { transform: scale(0.99); }
+.icon { width: var(--control); padding: 0; }
+.icon svg { color: inherit; }
+.button[data-going]:not(.primary) { background: var(--fill-active); color: var(--ink); transition: none; }
+/* A button keeps its light while what it opened is there. */
+.icon[aria-pressed="true"], .button[aria-expanded="true"]:not(.primary) { background: var(--fill-active); color: var(--ink); }

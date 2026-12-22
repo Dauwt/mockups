@@ -1,0 +1,4 @@
+.alone { display: grid; place-items: center; min-height: 100vh; background: var(--surface); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.alone code { font: var(--text-sm) var(--mono); padding: 2px 5px; border-radius: var(--r-sm); background: var(--fill); color: var(--ink); }
+.message { display: block; margin-bottom: 6px; overflow-wrap: anywhere; }

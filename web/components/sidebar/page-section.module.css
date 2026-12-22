@@ -1,0 +1,2 @@
+.filter { width: 100%; height: 26px; padding: 0; border: 0; background: none; color: var(--ink); font-size: var(--text-md); outline: none; }
+.filter::placeholder { color: var(--faint); }

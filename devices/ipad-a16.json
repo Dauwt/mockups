@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "id": "ipad-a16",
+  "name": "iPad (A16)",
+  "kind": "tablet",
+  "platform": "ipados",
+  "year": 2025,
+  "browser": "safari-ipad",
+  "dpr": 2,
+  "screenRadius": 25,
+  "bezel": {
+    "width": 40,
+    "color": "#1d1d1f"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "safeArea": {
+        "top": 32,
+        "right": 0,
+        "bottom": 20,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 32
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 690,
+          "length": 56
+        },
+        {
+          "edge": "right",
+          "offset": 80,
+          "length": 46
+        },
+        {
+          "edge": "right",
+          "offset": 136,
+          "length": 46
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 1180,
+        "height": 820
+      },
+      "safeArea": {
+        "top": 32,
+        "right": 0,
+        "bottom": 20,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 32
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "left",
+          "offset": 74,
+          "length": 56
+        },
+        {
+          "edge": "top",
+          "offset": 80,
+          "length": 46
+        },
+        {
+          "edge": "top",
+          "offset": 136,
+          "length": 46
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://screens.guide/data/v1/devices.json"
+  ],
+  "notes": "Screen, insets and corner radius measured in the iPadOS 27 simulator. Estimated: bezel width. Button offsets and lengths are rough estimates (side and order are right). "
+}

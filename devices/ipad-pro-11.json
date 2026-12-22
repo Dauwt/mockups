@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "id": "ipad-pro-11",
+  "name": "iPad Pro 11-inch (M5)",
+  "kind": "tablet",
+  "platform": "ipados",
+  "year": 2025,
+  "browser": "safari-ipad",
+  "dpr": 2,
+  "screenRadius": 30,
+  "bezel": {
+    "width": 28,
+    "color": "#1d1d1f"
+  },
+  "orientations": {
+    "portrait": {
+      "viewport": {
+        "width": 834,
+        "height": 1210
+      },
+      "safeArea": {
+        "top": 32,
+        "right": 0,
+        "bottom": 20,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 32
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "top",
+          "offset": 740,
+          "length": 60
+        },
+        {
+          "edge": "right",
+          "offset": 74,
+          "length": 52
+        },
+        {
+          "edge": "right",
+          "offset": 137,
+          "length": 52
+        }
+      ]
+    },
+    "landscape": {
+      "viewport": {
+        "width": 1210,
+        "height": 834
+      },
+      "safeArea": {
+        "top": 32,
+        "right": 0,
+        "bottom": 20,
+        "left": 0
+      },
+      "statusBar": {
+        "style": "ios",
+        "height": 32
+      },
+      "homeIndicator": true,
+      "cutout": {
+        "type": "none"
+      },
+      "buttons": [
+        {
+          "edge": "left",
+          "offset": 34,
+          "length": 60
+        },
+        {
+          "edge": "top",
+          "offset": 74,
+          "length": 52
+        },
+        {
+          "edge": "top",
+          "offset": 137,
+          "length": 52
+        }
+      ]
+    }
+  },
+  "sources": [
+    "https://screens.guide/data/v1/devices.json"
+  ],
+  "notes": "Screen, insets and corner radius measured in the iPadOS 27 simulator. Estimated: bezel width. Button offsets and lengths are rough estimates (side and order are right). "
+}

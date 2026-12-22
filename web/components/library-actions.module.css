@@ -1,0 +1,6 @@
+.actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+.error { color: var(--bad); }
+.swap { display: grid; justify-items: start; }
+.swap > * { grid-area: 1 / 1; }
+.swap > [aria-hidden="true"] { visibility: hidden; }
+.activity { width: 340px; padding: 14px 16px; }
