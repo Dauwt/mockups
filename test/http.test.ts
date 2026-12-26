@@ -84,6 +84,13 @@ describe("app", () => {
     assert.equal(await hostStatus(PORT, "/api/health", `10.0.0.4:${PORT}`), 421);
   });
 
+  it("tells a dashboard which reviews wait", async () => {
+    const said = await (await fetch(`${at}/hub/status`)).json();
+    assert.equal(said.summary, "1 to review");
+    assert.deepEqual(said.needs_you, [{ id: "shop/web/home/r1/1", title: "Review Home, One", text: "Web", open: "/shop/web/home/r1" }]);
+    assert.equal(await hostStatus(PORT, "/hub/status", "evil.example"), 421);
+  });
+
   it("gives each set its own origin", async () => {
     const path = "/s/shop/web/m/pages/home/r1/a.html";
     assert.equal(await hostStatus(PORT + 1, path, `shop--web.localhost:${PORT + 1}`), 200);

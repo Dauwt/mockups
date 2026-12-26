@@ -15,6 +15,7 @@ import { ID_PATTERN } from "../core/schema.ts";
 import { MockupSet, safeRealpath } from "../core/set.ts";
 import { setHost } from "../core/urls.ts";
 import { buildId, VERSION, type ServerInfo } from "./config.ts";
+import { hubStatus } from "./inbox.ts";
 import { Hub, type HubEvent } from "./hub.ts";
 import type { Agent } from "./presence.ts";
 import { findOp, parseInput, type Access } from "./rpc.ts";
@@ -193,6 +194,7 @@ export async function startApp(library: Library, opts: AppOptions): Promise<Runn
       if (!appHosts.has(host)) return send(res, 421, "Unexpected Host");
       const { pathname } = new URL(req.url ?? "/", "http://x");
       if (pathname.startsWith("/api/")) return await api(req, res, pathname.slice(5), host);
+      if (pathname === "/hub/status" && req.method === "GET") return sendJson(res, 200, hubStatus(await hub.inbox()));
       if (!ui) return send(res, 503, "The app is starting. Reload in a moment.", undefined, { "Retry-After": "1" });
       // The UI hands the token only to this computer; others get it from the QR code's link.
       delete req.headers["x-mockups-local"];

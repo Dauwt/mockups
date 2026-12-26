@@ -3,6 +3,7 @@ import { refKey, type SetRef } from "../core/library.ts";
 import type { OpenRound, ProjectView } from "../core/views.ts";
 import type { Waiter } from "./hub.ts";
 import type { AgentInfo } from "./presence.ts";
+import { paths } from "../core/urls.ts";
 
 /**
  * - `waiting`: connected, until the user answers
@@ -49,4 +50,14 @@ export function buildInbox({ projects, awaiting, unhandled, waiters, working }: 
   }
   agents.sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state));
   return { yours: awaiting.map((o) => ({ ...o, listening: waiterOf(o) !== undefined })), agents };
+}
+
+/** What a dashboard for many tools shows of this one: the reviews that wait for the user, newest first. */
+export function hubStatus({ yours, agents }: Inbox) {
+  const name = (r: OpenRound) => `${r.pageTitle}, ${r.roundTitle}`;
+  return {
+    summary: yours.length ? `${yours.length} to review` : "Nothing to review",
+    busy: agents.some((a) => a.state === "working"),
+    needs_you: yours.map((r) => ({ id: `${refKey(r.ref)}/${r.page}/${r.round}/${r.version}`, title: `Review ${name(r)}`, text: r.listening ? `${r.setName}. An agent waits for it.` : r.setName, open: paths.target(r.ref, r.page, r.round) })),
+  };
 }

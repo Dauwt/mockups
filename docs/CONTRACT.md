@@ -885,6 +885,11 @@ One process per library: the API, the UI (Next.js, in the same process) and the 
 
 Agents use the CLI, not the API.
 
+### In a dashboard
+
+`GET /hub/status` answers what a dashboard for many tools can show: `{ summary, busy, needs_you: [{ id, title, text, open }] }`.
+`needs_you` are the rounds that wait for the user's review, and `open` is the path of each.
+
 ### Links
 
 | Path | |
