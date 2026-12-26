@@ -71,6 +71,19 @@ describe("app", () => {
     assert.equal(await status(`${content}/_mockups/http.ts`), 404);
   });
 
+  it("lets a proxy on this computer say where it serves the app", async () => {
+    const path = "/s/shop/web/m/pages/home/r1/a.html?mk=f1";
+    const framers = async (headers: Record<string, string>) => (await fetch(content + path, { headers })).headers.get("content-security-policy");
+    const own = `frame-ancestors 'self' http://localhost:${PORT} http://127.0.0.1:${PORT}`;
+    const said = (host: string, proto = "https") => ({ "X-Forwarded-Host": host, "X-Forwarded-Proto": proto });
+    assert.equal(await framers({}), own);
+    assert.equal(await framers(said(`10.0.0.4:${PORT + 1}`)), `${own} https://10.0.0.4:${PORT}`);
+    for (const wrong of [said("10.0.0.4:9"), said("10.0.0.4"), said(`10.0.0.4:${PORT + 1}`, "ftp"), said(`a b:${PORT + 1}`), said(`x;script-src *:${PORT + 1}`), { "X-Forwarded-Host": `10.0.0.4:${PORT + 1}` }]) assert.equal(await framers(wrong), own, JSON.stringify(wrong));
+    // It decides nothing about who may get in.
+    assert.equal((await post("page.add", { ref, page: "x", title: "X", phase: "pages" }, { ...said(`10.0.0.4:${PORT}`), "X-Mockups-Token": "wrong" })).status, 403);
+    assert.equal(await hostStatus(PORT, "/api/health", `10.0.0.4:${PORT}`), 421);
+  });
+
   it("gives each set its own origin", async () => {
     const path = "/s/shop/web/m/pages/home/r1/a.html";
     assert.equal(await hostStatus(PORT + 1, path, `shop--web.localhost:${PORT + 1}`), 200);

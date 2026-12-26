@@ -18,6 +18,8 @@ export interface AppConfig {
   /** Host name the page was opened with. */
   hostname: string;
   contentPort: number;
+  /** Where a proxy serves mockup files, when the page was opened through one. */
+  contentOrigin: string | null;
   /** The app's address on the local network, when it's shared there. */
   lan: string | null;
   version: string;
@@ -32,8 +34,8 @@ export function useConfig(): AppConfig {
 }
 
 export function useContentOrigin(ref: SetRef): string {
-  const { hostname, contentPort } = useConfig();
-  return contentOrigin(hostname, contentPort, ref);
+  const { hostname, contentPort, contentOrigin: outside } = useConfig();
+  return outside ?? contentOrigin(hostname, contentPort, ref);
 }
 
 // Operations ------------------------------------------------------------------

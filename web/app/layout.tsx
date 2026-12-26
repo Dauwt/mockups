@@ -24,6 +24,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     token: head.get("x-mockups-local") === "1" ? info.token : "",
     hostname: host.replace(/:\d+$/, ""),
     contentPort: info.contentPort,
+    contentOrigin: head.get("x-mockups-content"),
     lan: info.lan,
     version: info.version,
     nonce: info.nonce,
