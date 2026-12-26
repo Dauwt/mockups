@@ -261,6 +261,10 @@ The server listens on two ports (§10): the **viewer origin** (the app and its A
 (mockup files only). Mockups never share an origin with the viewer, and on this computer each set has its own:
 `http://<project>--<set>.localhost:4701`.
 
+A proxy on this computer can open the app on other devices, when it serves both ports under the same numbers. It says so on
+every request with `X-Forwarded-Host` (`10.0.0.4:4700`, or `:4701` for the content) and `X-Forwarded-Proto` (`http` or
+`https`), and sends `localhost` as `Host`. Mockups then load from `<proto>://<host>:4701`, one origin for all sets.
+
 ### URLs
 
 The viewer loads each variation in a sandboxed iframe (§12) at the exact viewport the page has on the device in
@@ -881,6 +885,11 @@ One process per library: the API, the UI (Next.js, in the same process) and the 
 
 Agents use the CLI, not the API.
 
+### In a dashboard
+
+`GET /hub/status` answers what a dashboard for many tools can show: `{ summary, busy, needs_you: [{ id, title, text, open }] }`.
+`needs_you` are the rounds that wait for the user's review, and `open` is the path of each.
+
 ### Links
 
 | Path | |
@@ -939,6 +948,9 @@ The app is a local tool, but it serves files and accepts writes, so:
   Messages are accepted only from the frame they claim to come from.
   Only the app and pages of the same set can frame a mockup (`frame-ancestors`), because whoever frames it can ask the
   frame script what is in it. A mockup can't place, change or read comments (§6).
+- **Proxy:** the forwarded headers (§6) are believed only from this computer. They change where mockups load from and who
+  may frame them, never what a request may do: whoever comes through the proxy counts as this computer, so the proxy
+  decides who gets in.
 - **Host check:** both ports reject requests whose `Host` isn't expected, which blocks DNS rebinding.
 - **Changes** need the header `X-Mockups-Token` with a token made at each start, `Content-Type: application/json`,
   and, from a browser, the app's own `Origin`. There is no CORS. The UI gets the token only on this computer.

@@ -15,6 +15,7 @@ import { ID_PATTERN } from "../core/schema.ts";
 import { MockupSet, safeRealpath } from "../core/set.ts";
 import { setHost } from "../core/urls.ts";
 import { buildId, VERSION, type ServerInfo } from "./config.ts";
+import { hubStatus } from "./inbox.ts";
 import { Hub, type HubEvent } from "./hub.ts";
 import type { Agent } from "./presence.ts";
 import { findOp, parseInput, type Access } from "./rpc.ts";
@@ -59,6 +60,17 @@ function lanAddress(): string | null {
 }
 
 const isLocal = (req: IncomingMessage) => /^(?:::1|(?:::ffff:)?127\.)/.test(req.socket.remoteAddress ?? "");
+
+/**
+ * Where a proxy on this computer serves the app, without the port: `https://10.0.0.4`. It has to keep both port numbers.
+ * Another site can't send these headers without asking first, and nobody else on the network is believed.
+ */
+export function proxyOrigin(req: IncomingMessage, port: number): string | null {
+  const { "x-forwarded-host": host, "x-forwarded-proto": proto } = req.headers;
+  if (!isLocal(req) || typeof host !== "string" || (proto !== "http" && proto !== "https")) return null;
+  const [, name, at] = /^([a-z0-9](?:[a-z0-9.-]*[a-z0-9])?):(\d+)$/i.exec(host) ?? [];
+  return name && Number(at) === port ? `${proto}://${name}` : null;
+}
 
 function send(res: ServerResponse, status: number, body: string | Buffer, type = "text/plain; charset=utf-8", extra: Record<string, string> = {}) {
   res.writeHead(status, { "Content-Type": type, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...extra });
@@ -182,11 +194,15 @@ export async function startApp(library: Library, opts: AppOptions): Promise<Runn
       if (!appHosts.has(host)) return send(res, 421, "Unexpected Host");
       const { pathname } = new URL(req.url ?? "/", "http://x");
       if (pathname.startsWith("/api/")) return await api(req, res, pathname.slice(5), host);
+      if (pathname === "/hub/status" && req.method === "GET") return sendJson(res, 200, hubStatus(await hub.inbox()));
       if (!ui) return send(res, 503, "The app is starting. Reload in a moment.", undefined, { "Retry-After": "1" });
       // The UI hands the token only to this computer; others get it from the QR code's link.
       delete req.headers["x-mockups-local"];
+      delete req.headers["x-mockups-content"];
       if (isLocal(req)) req.headers["x-mockups-local"] = "1";
-      const frames = `http://*.localhost:${contentPort} http://${host.slice(0, host.lastIndexOf(":"))}:${contentPort}`;
+      const outside = proxyOrigin(req, opts.port);
+      if (outside) req.headers["x-mockups-content"] = `${outside}:${contentPort}`;
+      const frames = outside ? `${outside}:${contentPort}` : `http://*.localhost:${contentPort} http://${host.slice(0, host.lastIndexOf(":"))}:${contentPort}`;
       res.setHeader(
         "Content-Security-Policy",
         `default-src 'self'; script-src 'self' 'unsafe-inline'${opts.dev ? " 'unsafe-eval'" : ""}; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; frame-src ${frames}; connect-src 'self'${opts.dev ? ` ws://${host}` : ""}; frame-ancestors 'none'`,
@@ -297,6 +313,8 @@ export async function startApp(library: Library, opts: AppOptions): Promise<Runn
       const host = req.headers.host ?? "";
       const parts = segments(new URL(req.url ?? "/", "http://x").pathname);
       const known = contentHosts.has(host);
+      const outside = proxyOrigin(req, contentPort);
+      const mayFrame = outside ? `${framers} ${outside}:${opts.port}` : framers;
       if (!known && !(host.endsWith(`.localhost:${contentPort}`) && isLocal(req))) return send(res, 421, "Unexpected Host");
       if (!parts) return send(res, 404, "Not found");
       if (parts.length === 2 && parts[0] === "_mockups" && SCRIPTS.has(parts[1]!)) {
@@ -308,7 +326,7 @@ export async function startApp(library: Library, opts: AppOptions): Promise<Runn
       // A set's own origin serves only that set.
       if (!known && host !== `${setHost({ project, set: name })}:${contentPort}`) return send(res, 404, "Not found");
       const set = new MockupSet(library.setDir({ project, set: name }));
-      const open = (root: string, [top, ...path]: string[]) => (top === "pages" || top === "shared" ? serveFile(req, res, join(root, top), path, framers) : send(res, 404, "Not found"));
+      const open = (root: string, [top, ...path]: string[]) => (top === "pages" || top === "shared" ? serveFile(req, res, join(root, top), path, mayFrame) : send(res, 404, "Not found"));
       if (kind === "m") return await open(set.dir, rest);
       const [page, round, version, ...inside] = rest;
       if (kind === "v" && page && round && version && ID_PATTERN.test(page) && ID_PATTERN.test(round) && /^\d+$/.test(version)) return await open(set.snapshotDir(page, round, Number(version)), inside);
